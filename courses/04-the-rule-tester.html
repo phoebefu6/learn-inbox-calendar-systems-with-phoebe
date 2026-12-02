@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. The rule tester: a real Gmail-operator parser running your filters over 180 constructed mails, and a calendar model that shows what your defaults give away. Find the important mail a skip-the-inbox rule hides, then free a 2-hour block every day.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="The rule tester - learn inbox calendar systems with phoebe">
+<meta property="og:description" content="Session 4 of 6. Run filters over 180 constructed mails and a week of meeting requests, in the page. Watch what hides, then fix it.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/courses/04-the-rule-tester.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The rule tester - learn inbox calendar systems with phoebe">
+<meta name="twitter:description" content="Session 4 of 6. Filters over 180 constructed mails and a week of requests, computed in the page.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 4 · The rule tester - learn inbox calendar systems with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=3">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-inbox-calendar-systems-with-phoebe</a> / Session 4 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Inbox &amp; Calendar Systems with Phoebe · Session 4 of 6</div>
+    <h1>The rule <span class="accent">tester</span></h1>
+    <p class="sub">A filter you cannot test is a filter you have to trust, and trust is exactly what a skip-the-inbox rule does not deserve on day one. Tonight the ops lead's five filters from session 3 run for real, in this page, over 180 constructed Corrie &amp; Vane mails, and her calendar defaults run against a week of meeting requests. Two numbers lead: important mail hidden, and days with a free block of two hours. Then we break both on purpose.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Bench night</span>
+      <span class="chip audience">Anyone with a busy inbox and a full calendar; team leads setting norms</span>
+      <span class="chip audience">No account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · How the tester reads mail and a week</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: test, fix, break</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">The ops lead walks in with three sessions of work: a settings audit, a six-label scheme (Clients, Venues &amp; suppliers, Finance, Team, Reading, Alerts) and five filters written in Gmail's search language. None of it has touched a real mail yet. The tester is the place where a rule meets 180 mails at once, before it meets your actual inbox one surprise at a time. Everything here is the Constructed Corrie &amp; Vane example: fictional senders on the reserved <code>.example</code> domain, with the "important" flag and the intended label set by hand so the tester can score itself.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself, in the page</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> The ops lead's filters tested and fixed (from 2 important mails hidden to 0), a calendar setting that turns 0 two-hour blocks a week into 5, and the habit of breaking your own rules on purpose before you trust them.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers how a filter query is parsed and matched</span>
+      <h2>How one filter reads one mail</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">A Gmail filter is a saved search plus actions. The search is a small language: <code>from:</code>, <code>subject:</code>, <code>-</code> for not, <code>OR</code> and curly braces for either, quotes for an exact phrase, brackets for grouping. The tester parses each query into a tree, walks the tree for every mail, and applies the actions of every filter that says yes, top to bottom. Here is the walk for the one mail that matters most tonight.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A query tree evaluated against one mail. The mail is from noreply@ticketdesk.example with subject Action required: ticket sales paused. The filter query is from any of noreply, no reply or alerts, AND NOT subject any of action required, down, failed or limit. The sender branch is true because noreply matches. The NOT branch is false because the subject contains action required. True AND false is false, so this skip-the-inbox filter leaves the mail in the inbox.">
+        <defs>
+          <filter id="t4aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="t4aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#092D3E" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="t4aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F1F27" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .t4aH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .t4aL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .t4aS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .t4aB { font: 800 11px Inter, sans-serif; fill: #9C3A12; }
+          .t4aV { font: 800 13px Inter, sans-serif; fill: #061F2B; }
+          .t4aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .t4aR { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+          .t4aN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="t4aH" x="30" y="26">ONE MAIL, ONE QUERY TREE</text>
+        <text class="t4aS" x="220" y="26">filter 6 of the fixed set: skip the inbox and mark read, unless urgent</text>
+
+        <g filter="url(#t4aSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="112" width="220" height="96" rx="10" transform="rotate(-1 140 160)" fill="url(#t4aHc)"/>
+          <rect x="490" y="48" width="120" height="40" rx="10" transform="rotate(0.6 550 68)" fill="#092D3E"/>
+          <rect x="290" y="126" width="240" height="56" rx="10" transform="rotate(-0.5 410 154)" fill="#FFFFFF"/>
+          <rect x="570" y="126" width="282" height="56" rx="10" transform="rotate(0.5 711 154)" fill="#FFFFFF"/>
+          <rect x="320" y="208" width="180" height="32" rx="16" fill="#EAF4F7"/>
+          <rect x="606" y="208" width="210" height="32" rx="16" fill="#F59E7A"/>
+          <path d="M520 90 L430 122" marker-end="url(#t4aAr)"/>
+          <path d="M580 90 L680 122" marker-end="url(#t4aAr)"/>
+          <path d="M252 158 L284 156" marker-end="url(#t4aAr)"/>
+          <path d="M410 184 L410 204"/>
+          <path d="M711 184 L711 204"/>
+        </g>
+
+        <text class="t4aW" x="550" y="73" text-anchor="middle">AND</text>
+        <text class="t4aS" x="626" y="66">both branches</text>
+        <text class="t4aS" x="626" y="81">must be true</text>
+
+        <rect x="44" y="124" width="190" height="72" rx="6" fill="#FFFFFF"/>
+        <text class="t4aH" x="52" y="142">The mail</text>
+        <text class="t4aS" x="52" y="160">noreply@ticketdesk.example</text>
+        <text class="t4aL" x="52" y="178">Action required: ticket</text>
+        <text class="t4aL" x="52" y="192">sales paused</text>
+
+        <text class="t4aH" x="304" y="148">ANY OF · sender has</text>
+        <text class="t4aS" x="304" y="168">noreply · no reply · alerts</text>
+        <text class="t4aH" x="584" y="148">NOT ANY OF · subject has</text>
+        <text class="t4aS" x="584" y="168">action required · down · failed · limit</text>
+
+        <text class="t4aV" x="410" y="229" text-anchor="middle">true: noreply</text>
+        <text class="t4aH" x="711" y="229" text-anchor="middle">false: action required</text>
+
+        <text class="t4aR" x="30" y="276">true AND false = false: filter 6 does not fire, so this urgent alert stays in the inbox</text>
+        <text class="t4aN" x="30" y="312">Every mail walks every filter's tree. The tree is the whole rule; the actions only run when the root says true.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the minus sign is what saves the urgent alert: one NOT branch turns a true sender match into a false</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>The operators the tester runs, and the ones it does not<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Gmail's search help lists more than thirty operators. The tester runs the ones a triage filter actually needs, and runs them for real: <code>from:</code>, <code>to:</code>, <code>subject:</code>, <code>has:attachment</code>, <code>filename:</code>, <code>older_than:</code> and <code>newer_than:</code> (with <code>d</code>, <code>m</code> and <code>y</code>), <code>label:</code>, <code>is:unread</code> and <code>is:read</code>, the minus sign, <code>OR</code> and curly braces, quotes, and brackets, including the grouped form <code>from:(a b)</code> that the Gmail help page shows as <code>subject:(dinner movie)</code>.</p>
+        <p>It does not run <code>AROUND</code>, <code>size:</code>, <code>after:</code> and <code>before:</code> dates, <code>category:</code>, <code>list:</code> or <code>header:</code>. Type one and the tester tells you, rather than quietly matching nothing. That is the label on the widget: it behaves like Gmail for these operators on this sample; Gmail itself may differ on edge cases.</p>
+        <p>Two choices are written down because Gmail does not document them in full. A word matches whole words, so <code>no-reply</code> is read as the two words "no reply". And <code>OR</code> binds tighter than the space between terms, so <code>subject:invoice from:a OR from:b</code> means invoice AND (a OR b).</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why "every matching filter applies" is the setting that bites<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Gmail has no "stop here" flag: if three filters match a mail, all three sets of actions land, so one mail can pick up two labels and be archived by a third filter that was written for something else. Outlook is different. Its "Stop processing more rules" option makes later rules ignore a message once a rule with the flag has fired, and Microsoft's own page notes that in classic Outlook new rules are created with that option on by default. The tester has a Stop checkbox so you can feel the difference, labelled as Outlook behaviour.</p>
+        <p>Order still matters in Gmail when a later filter reads something an earlier one changed. <code>label:reading older_than:7d</code> only finds mail that an earlier filter already labelled Reading; the tester runs filters top to bottom so that works, and says so on the widget, because Gmail does not promise it.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>One label per filter, by design.</strong> Gmail's filter API states that only one user-defined label is allowed per filter, and that filters act on individual messages, not whole threads. Both show up in the tester: the ops lead needs one filter per label, and a reply in a thread is judged on its own sender and subject, so a client's reply from a personal address does not inherit the Clients label of the thread it sits in.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the mail ladder and what skip-the-inbox costs</span>
+      <h2>The mail ladder: sorted, hidden, left</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Three counts tell the story of a filter set. How many mails land on the label they were meant for. How many important mails a filter took out of the inbox, where nobody will see them today. And how many mails are still in the inbox for a person to read. A good set pushes the first up without letting the second leave zero.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six rungs of the mail ladder computed by the tester over 180 constructed mails. No filters: 0 sorted, inbox 180, 0 hidden. Labels only: 117 sorted, inbox 180, 0 hidden. Five filters: 117 sorted, inbox 148, 2 important hidden. Conflicts fixed: 146 sorted, inbox 137, 0 hidden. Settings sheet: 177 sorted, inbox 137, 0 hidden. Break it, one rule: 0 sorted, inbox 36, 21 important hidden.">
+        <defs>
+          <filter id="t4bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="t4bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#092D3E" stroke-width="1" opacity=".5"/></pattern>
+        </defs>
+        <style>
+          .t4bH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .t4bL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .t4bS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .t4bA { font: 700 11px Inter, sans-serif; fill: #092D3E; }
+          .t4bW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .t4bR { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+          .t4bN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="t4bH" x="30" y="26">THE MAIL LADDER, COMPUTED</text>
+        <text class="t4bS" x="230" y="26">Constructed Corrie &amp; Vane example, 180 mails, 26 of them important</text>
+        <text class="t4bA" x="245" y="56">sorted to the right label (bar = of 180)</text>
+        <text class="t4bA" x="670" y="56">inbox left · important hidden</text>
+
+        <g filter="url(#t4bSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M245 70 L245 350"/>
+          <rect x="245" y="122" width="260" height="28" rx="4" fill="#A6D0DE"/>
+          <rect x="245" y="170" width="260" height="28" rx="4" fill="#A6D0DE"/>
+          <rect x="245" y="218" width="324" height="28" rx="4" fill="#1B5E78"/>
+          <rect x="245" y="266" width="393" height="28" rx="4" fill="#092D3E"/>
+          <rect x="245" y="314" width="4" height="28" rx="2" fill="url(#t4bHc)"/>
+        </g>
+
+        <text class="t4bL" x="232" y="91" text-anchor="end">No filters</text>
+        <text class="t4bS" x="256" y="91">0</text>
+        <text class="t4bL" x="670" y="91">180 · 0 hidden</text>
+
+        <text class="t4bL" x="232" y="139" text-anchor="end">Labels only</text>
+        <text class="t4bH" x="257" y="141">117 (65.0%)</text>
+        <text class="t4bL" x="670" y="139">180 · 0 hidden</text>
+
+        <text class="t4bL" x="232" y="187" text-anchor="end">Five filters</text>
+        <text class="t4bH" x="257" y="189">117 (65.0%)</text>
+        <text class="t4bL" x="670" y="187">148 ·</text>
+        <text class="t4bR" x="708" y="187">2 hidden</text>
+
+        <text class="t4bL" x="232" y="235" text-anchor="end">Conflicts fixed</text>
+        <text class="t4bW" x="257" y="237">146 (81.1%)</text>
+        <text class="t4bL" x="670" y="235">137 · 0 hidden</text>
+
+        <text class="t4bL" x="232" y="283" text-anchor="end">Settings sheet</text>
+        <text class="t4bW" x="257" y="285">177 (98.3%)</text>
+        <text class="t4bL" x="670" y="283">137 · 0 hidden</text>
+
+        <text class="t4bL" x="232" y="331" text-anchor="end">Break it: one rule</text>
+        <text class="t4bS" x="258" y="333">0</text>
+        <text class="t4bL" x="670" y="331">36 ·</text>
+        <text class="t4bR" x="700" y="331">21 hidden</text>
+
+        <text class="t4bN" x="30" y="380">The emptiest inbox on the ladder belongs to the worst rung. 137 is the floor here: those mails need a person, not a rule.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - labelling is safe and does most of the sorting; skipping the inbox is where mail goes missing</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Reading the three counts together<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Labels only</strong> already sorts 117 of 180 mails, and it cannot hide anything, because nothing leaves the inbox. It is the safest first week of any filter set. Its weak spot is the 11 mails that pick up two labels: nine supplier invoices sent from <code>accounts@</code> addresses (Venues &amp; suppliers by sender, Finance by subject), one venue newsletter and one client's "Invoice query".</p>
+        <p><strong>Five filters</strong> adds Skip the inbox to Reading and Alerts. The inbox drops from 180 to 148, which feels like progress, and 2 important mails go with the newsletters: TicketDesk's "Action required: ticket sales paused" and Formly's "Form limit reached". Both come from no-reply senders, so a sender-only rule cannot tell them from a sales receipt.</p>
+        <p><strong>Conflicts fixed</strong> and <strong>the settings sheet</strong> push sorting to 146 and then 177 while hidden stays at 0. The inbox stops at 137. That is the honest answer to the question in session 1: on this sample about 98 percent of mail can be labelled by rules, but only 43 mails (the newsletters and the routine alerts) can safely skip a person.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>The three mails no rule here can sort<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>The settings sheet misses 3 of 180. Two are client mails written from personal addresses (a phone, a home account): no filter on the client's domain can see them, and a filter on the person's name would catch their newsletters too. The third is a colleague forwarding a client's invoice query: by sender it is Team, by subject it is Finance, and the right label depends on who has to act. The tester leaves all three in the inbox, unlabelled or with one debatable label, which is where a person should meet them.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Skip the inbox is archive.</strong> Gmail's filter API spells it out: skipping the inbox means removing the INBOX label, the same thing the Archive button does, and marking as read means removing UNREAD. Nothing is deleted and search still finds it. The mail is simply not in the one place you look at 9:00, which is the whole risk.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the calendar model and its rules</span>
+      <h2>The calendar tab is a model, and here are its rules</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Mail filters run exactly. A calendar cannot: how a colleague reacts to your focus block is a human decision. So the calendar tab is a small, written-down model of how 37 constructed meeting requests land in one week. Every rule is on the widget, so when the model surprises you, you can see which rule did it.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The calendar model as a decision flow. An anchored request, such as a client, a venue, the stand-up or the all-hands, is declined if it touches a focus block that auto-declines, and otherwise lands at its time. A movable request lands where it asked if it is inside working hours, clashes with nothing and is not in an auto-declining focus block; otherwise it moves to the earliest free slot in 5-minute steps, same day first, then later days; with no slot left in the week it runs past the end of the working day.">
+        <defs>
+          <filter id="t4cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="33" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="t4cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F1F27" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .t4cH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .t4cL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .t4cS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .t4cB { font: 800 11px Inter, sans-serif; fill: #9C3A12; }
+          .t4cA { font: 700 11px Inter, sans-serif; fill: #092D3E; }
+          .t4cR { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+          .t4cN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="t4cH" x="30" y="26">HOW A REQUEST LANDS (A MODEL, NOT VENDOR BEHAVIOUR)</text>
+
+        <g filter="url(#t4cSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="64" width="180" height="56" rx="10" transform="rotate(-0.8 120 92)" fill="#FFFFFF"/>
+          <rect x="250" y="64" width="250" height="56" rx="10" transform="rotate(0.5 375 92)" fill="#EAF4F7"/>
+          <rect x="560" y="46" width="290" height="36" rx="10" fill="#FEF2F2" stroke="#991B1B"/>
+          <rect x="560" y="98" width="290" height="36" rx="10" fill="#FFFFFF"/>
+          <path d="M212 92 L244 92" marker-end="url(#t4cAr)"/>
+          <path d="M502 84 C530 76 536 66 554 64" marker-end="url(#t4cAr)"/>
+          <path d="M502 100 C530 108 536 114 554 116" marker-end="url(#t4cAr)"/>
+
+          <rect x="30" y="196" width="180" height="56" rx="10" transform="rotate(0.7 120 224)" fill="#FFFFFF"/>
+          <rect x="250" y="196" width="250" height="56" rx="10" transform="rotate(-0.5 375 224)" fill="#EAF4F7"/>
+          <rect x="560" y="176" width="290" height="36" rx="10" fill="#FFFFFF"/>
+          <rect x="560" y="228" width="290" height="36" rx="10" fill="#F59E7A"/>
+          <rect x="560" y="284" width="290" height="36" rx="10" fill="#FDEEE6"/>
+          <path d="M212 224 L244 224" marker-end="url(#t4cAr)"/>
+          <path d="M502 216 C530 206 536 196 554 194" marker-end="url(#t4cAr)"/>
+          <path d="M502 232 C530 240 536 246 554 246" marker-end="url(#t4cAr)"/>
+          <path d="M705 266 L705 278" marker-end="url(#t4cAr)"/>
+        </g>
+
+        <text class="t4cA" x="44" y="86">PLACED FIRST</text>
+        <text class="t4cL" x="44" y="104">Anchored request</text>
+        <text class="t4cH" x="264" y="88">Touches a focus block</text>
+        <text class="t4cH" x="264" y="106">that auto-declines?</text>
+        <text class="t4cR" x="574" y="69">yes: declined, no rebooking</text>
+        <text class="t4cL" x="574" y="121">no: lands at its time</text>
+        <text class="t4cS" x="44" y="146">clients, venues, stand-up, all-hands: 17 requests</text>
+
+        <text class="t4cA" x="44" y="218">THEN, IN ARRIVAL ORDER</text>
+        <text class="t4cL" x="44" y="236">Movable request</text>
+        <text class="t4cH" x="264" y="220">Fits where it asked?</text>
+        <text class="t4cS" x="264" y="238">hours, no clash, focus rule</text>
+        <text class="t4cL" x="574" y="199">yes: lands where it asked</text>
+        <text class="t4cH" x="574" y="251">no: earliest free slot, 5-min steps</text>
+        <text class="t4cB" x="574" y="307">no slot all week: runs past day end</text>
+        <text class="t4cS" x="44" y="278">20 requests; 13 are yours, so</text>
+        <text class="t4cS" x="44" y="294">your default length sets them</text>
+
+        <text class="t4cN" x="30" y="346">The rebooking rule is an assumption about colleagues, not a Google or Microsoft feature. Change it in your head, not in the numbers.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - two lanes: anchored meetings can only land or be declined; movable ones get pushed somewhere, and somewhere has a cost</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>What the calendar tab measures<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Everything is measured on the same core day, 09:00 to 17:30, whatever working hours you set, so rungs stay comparable. The headline is days with a free block of two hours or more, out of five. Focus time counts as free, because it is your time for your own work. Beside it: free blocks of 90 minutes or more, meetings declined (and how many were clients), meetings moved, minutes of meetings after 17:30, and focus minutes lost to meetings that landed on the block anyway.</p>
+        <p>The ops lead's starting calendar, with a 60-minute default and working hours of 08:00 to 19:00, has a longest free gap of 30 to 60 minutes every day, no 90-minute block all week and 60 minutes of meetings after 17:30. Session 5 reads each setting at its vendor help page; tonight you only drive them.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Where the model is generous, and where it is harsh<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>It is generous in assuming every movable request finds the earliest free slot and takes it without a reply-all thread. Real people negotiate, and some just book over your block. It is harsh in treating every anchored meeting as immovable, when a client asked politely will often move. And it knows nothing about the work itself: a free block is only worth something if the work is ready, which is <a href="https://phoebefu6.github.io/learn-focus-with-phoebe/courses/06-a-focus-block-you-keep.html">Learn Focus, session 6</a>, not this page. Use the model for direction and size, never for a promise.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Focus time declines; working hours only warn.</strong> Google Calendar's help pages draw the line exactly: a focus time event can automatically decline meetings, either only new invitations or new and existing ones, while working hours let people know you are unavailable when they try to schedule. Only out of office and focus time decline on their own. The tester's auto-decline box is the focus time setting; its working hours only steer movable requests.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Test it, fix it, break it</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">The tester opens on the ops lead's five filters from session 3. Every number below is computed in your browser when you click; nothing is pre-recorded. Work down the steps, and keep a note of each headline: those notes are the session 4 rows of the settings sheet.</p>
+
+    <div class="ics-bench" data-rung="five" data-tab="mail"></div>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and after for the Alerts filter. Before: one filter on no-reply senders labels Alerts, skips the inbox and marks read, so urgent alerts leave with the routine ones and 2 important mails are hidden. After: filter 5 labels everything from no-reply and alerts senders, and filter 6 skips the inbox and marks read only when the subject has none of action required, down, failed or limit, so urgent alerts are labelled and kept and 0 are hidden.">
+        <defs>
+          <filter id="t4dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="45" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .t4dL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .t4dS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .t4dR { font: 800 12px Inter, sans-serif; fill: #991B1B; }
+          .t4dG { font: 800 12px Inter, sans-serif; fill: #061F2B; }
+          .t4dN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <g filter="url(#t4dSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="40" width="390" height="190" rx="12" fill="#FEF2F2" stroke="#FCA5A5"/>
+          <rect x="450" y="40" width="390" height="190" rx="12" fill="#EAF4F7" stroke="#092D3E"/>
+        </g>
+
+        <text class="t4dR" x="58" y="68">Before · one filter does three jobs</text>
+        <text class="t4dL" x="58" y="102">5  from:{noreply no-reply}</text>
+        <text class="t4dS" x="58" y="124">label Alerts + skip the inbox + mark read</text>
+        <text class="t4dS" x="58" y="152">sales receipts and "Action required"</text>
+        <text class="t4dS" x="58" y="168">leave the inbox together</text>
+        <text class="t4dR" x="58" y="208">2 important mails hidden</text>
+
+        <text class="t4dG" x="468" y="68">After · label first, skip with exceptions</text>
+        <text class="t4dL" x="468" y="102">5  from:{noreply no-reply alerts}</text>
+        <text class="t4dS" x="468" y="124">label Alerts, nothing else</text>
+        <text class="t4dL" x="468" y="152">6  same senders, -subject:{...}</text>
+        <text class="t4dS" x="468" y="174">skip + read unless the subject says</text>
+        <text class="t4dS" x="468" y="190">action required, down, failed, limit</text>
+        <text class="t4dG" x="468" y="208">0 hidden, every alert still labelled</text>
+
+        <text class="t4dN" x="30" y="268">Split "where it goes" from "whether I see it". The label is safe on every alert; the skip needs exceptions.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - one filter per job: the label never hides anything, so only the skip filter has to know what urgent looks like</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Read the five filters as they stand.</strong> With "Five filters" selected, read the headline: 2 important mails hidden. Open the red list under the pills to see which. Then click "Labels only" and "No filters" and note how sorted, hidden and the inbox move between the three rungs.</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · what the tester prints (Constructed Corrie &amp; Vane example)</span>No filters      0 of 180 sorted   inbox 180   0 hidden
+Labels only   117 of 180 sorted   inbox 180   0 hidden   11 with two labels
+Five filters  117 of 180 sorted   inbox 148   2 hidden   11 with two labels</div>
+      </div>
+      <div class="step">
+        <p><strong>Fix the two-label mails.</strong> Edit filter 2 (Venues &amp; suppliers) so supplier invoices and venue newsletters fall out of it. Type at the end of its query and press Tab to run it. "With two or more labels" falls from 11 to 1; the one left is a client's "Invoice query", which filter 3 still catches by its subject.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · add to the end of filter 2</span> -from:accounts -from:news</div>
+      </div>
+      <div class="step">
+        <p><strong>Split the Alerts filter.</strong> Change filter 5 to label only (untick Skip the inbox and Mark as read) and widen its senders. Then add a filter 6 with no label that does the skipping, with the urgent words excluded. The tester should now print 0 hidden, 132 of 180 sorted (73.3%) and an inbox of 146.</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · filter 5 (label Alerts, no other action)</span>from:{noreply no-reply alerts}</div>
+        <div class="prompt-box good"><span class="label">★ Step 3 · filter 6 (no label, Skip the inbox + Mark as read)</span>from:{noreply no-reply alerts} -subject:{"action required" down failed limit}</div>
+      </div>
+      <div class="step">
+        <p><strong>Check against the ladder.</strong> Click "Conflicts fixed". It is the full repair, with a wider Finance filter and the word <code>unsubscribe</code> in Reading. If your hand-edited set and the preset differ, read the "Missed its label" list for the difference. The preset prints 146 of 180 sorted (81.1%), 0 with two labels, 0 hidden, inbox 137.</p>
+      </div>
+      <div class="step">
+        <p><strong>Break it on purpose.</strong> Click "Break it: one rule to rule them all". One filter, <code>-from:corrievane.example</code>, skips the inbox for every outside sender. The inbox falls to 36, the cleanest of the evening, and 21 of 26 important mails are hidden. Write that pair of numbers down; it is the reason never to judge a filter set by the size of the inbox it leaves.</p>
+      </div>
+      <div class="step">
+        <p><strong>Switch to the calendar tab and climb.</strong> "Conflicts fixed" shows the starting calendar: 0 of 5 days with a two-hour block. Click "+ calendar defaults" (30-minute default, end 5 minutes earlier, working hours 09:00 to 17:30, a 13:30 to 15:30 focus block that does NOT auto-decline): still 0 of 5, and 340 focus minutes lost to meetings that landed on the block. Then "The settings sheet", the same with auto-decline on: 5 of 5 days, 12 meetings moved, 0 declined.</p>
+        <div class="prompt-box good"><span class="label">★ Step 6 · the calendar rungs</span>Starting calendar      0 of 5 days with 2 hours   0 blocks of 90+ min   60 min after 17:30
++ defaults, no decline 0 of 5 days                340 focus min lost
++ auto-decline         5 of 5 days                12 moved   0 declined   0 after 17:30</div>
+      </div>
+      <div class="step">
+        <p><strong>Break the calendar.</strong> Click "Break it: auto-decline everything". The block now covers the whole core day. Five of five days look free, because 17 meetings were declined, 8 of them clients, and 655 minutes were pushed past 17:30. Then set the focus block back to 13:30 to 15:30 yourself and try a 60-minute default with no buffer: still 5 of 5 days, but 300 minutes now run past 17:30. The block is protected either way; the default decides who pays for it.</p>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Test labels before you skip anything.</strong> The same order works in your real inbox: run a new filter as label only for a week, read what lands under the label, and only then add Skip the inbox. A week of labels costs nothing; a week of hidden "Action required" mail can cost a client.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 5</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Find your own hidden-mail risk.</strong> For each of your real filters that skips the inbox, search your archive for its query plus <code>"action required" OR failed OR urgent</code>. Anything that comes back is a mail the filter hid.</li>
+      <li><strong>Write one exception.</strong> Pick the riskiest skip filter and add a <code>-subject:{...}</code> exception the way filter 6 does, or split it into a label filter and a skip filter.</li>
+      <li><strong>Run the break-it test on your own rules.</strong> Ask: if this filter matched twice as much as I meant, what would it hide? If the answer frightens you, drop Skip the inbox and keep the label.</li>
+      <li><strong>Note your calendar starting point.</strong> Count, for last week, the days that had a free block of two hours or more between 09:00 and 17:30. Bring the number to session 5.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 4 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · "Five filters" leaves 148 mails in the inbox; "Break it: one rule" leaves 36. Which filter set is better, and why?</p>
+      <button class="qopt" type="button">A · One rule, because a smaller inbox means less to read</button>
+      <button class="qopt" type="button">B · Neither yet: five filters hide 2 important mails and one rule hides 21, so the count that decides is important mail hidden, which a good set holds at 0 before it shrinks anything</button>
+      <button class="qopt" type="button">C · Five filters, because 148 is closer to the 180 you started with</button>
+      <button class="qopt" type="button">D · They are equal, because both sort mail with Gmail operators</button>
+      <p class="qwhy">The inbox is where a person reads. A rule that empties it by hiding 21 of 26 important mails has moved the work to tomorrow's apology. The fixed set gets to 137 with 0 hidden.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · Filter 6 is <code>from:{noreply no-reply alerts} -subject:{"action required" down failed limit}</code> with Skip the inbox. Why does TicketDesk's "Action required: ticket sales paused" stay in the inbox?</p>
+      <button class="qopt" type="button">A · Because TicketDesk is not a no-reply sender</button>
+      <button class="qopt" type="button">B · Because Skip the inbox only applies to unread mail</button>
+      <button class="qopt" type="button">C · Because filter 5 already labelled it, and Gmail stops after the first match</button>
+      <button class="qopt" type="button">D · Because the sender branch is true but the NOT branch is false, since the subject contains "action required", and true AND false is false, so filter 6 does not fire</button>
+      <p class="qwhy">Gmail applies every matching filter and has no stop flag, so C is wrong on both counts. The minus sign turns a phrase match into a false branch, and the AND needs both.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">3 · With the 13:30 to 15:30 focus block set but auto-decline off, the tester shows 0 of 5 days with a two-hour block and 340 focus minutes lost. With auto-decline on it shows 5 of 5. What is the lesson?</p>
+      <button class="qopt" type="button">A · A block on the calendar is only a request; in this model it is the auto-decline setting that defends it, by sending movable requests elsewhere</button>
+      <button class="qopt" type="button">B · Focus blocks do not work and should be removed</button>
+      <button class="qopt" type="button">C · Working hours decline meetings, so the focus block is redundant</button>
+      <button class="qopt" type="button">D · A 30-minute default length is what creates the two-hour block</button>
+      <p class="qwhy">Shorter defaults alone give 0 days with two hours in this week. Working hours only warn people; Google's help pages reserve automatic declining for out of office and focus time.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Gmail search operators</span><span class="note">Gmail Help, "Refine searches in Gmail", read 2026-12-02; the tester runs a documented subset and says so on the widget</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Filters: one label, messages not threads, archive = remove INBOX</span><span class="note">Google for Developers, Gmail API "Manage filters", read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Stop processing more rules</span><span class="note">Microsoft Support, read 2026-12-02; on by default for new rules in classic Outlook</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Focus time auto-decline, working hours</span><span class="note">Google Calendar Help, "Use focus time" and "Set your working hours", read 2026-12-02; session 5 covers them in full</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The calendar model</span><span class="note">A constructed scheduling model with written rules; the rebooking behaviour is an assumption, not vendor behaviour</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The Corrie &amp; Vane mailbox and week</span><span class="note">Constructed: 180 mails and 37 requests, important flags and intended labels set by hand</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 4 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Three counts</b><span>Sorted to the right label, important hidden, inbox left. Hidden must read 0 before anything else counts.</span></div>
+      <div class="cheat-item"><b>Label before you skip</b><span>Labels cannot hide mail. Run a new filter as label only for a week, then add Skip the inbox.</span></div>
+      <div class="cheat-item"><b>One filter per job</b><span>One filter labels; a second skips, with a -subject:{...} list of urgent words as its exception.</span></div>
+      <div class="cheat-item"><b>Every match applies</b><span>Gmail runs all matching filters; Outlook can stop after one. Two labels on one mail is a conflict to fix.</span></div>
+      <div class="cheat-item"><b>The block needs a guard</b><span>A focus block without auto-decline lost 340 minutes in a week. Auto-decline is the setting that holds it.</span></div>
+      <div class="cheat-item"><b>Break it before you trust it</b><span>One broad rule: inbox 36, 21 hidden. Decline everything: 8 client meetings gone. Run both tests on your own set.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The calendar tab moved numbers with settings we only clicked. Session 5 reads each one at its source: Google's new Event duration &amp; buffer setting (which replaced Speedy meetings in November 2026), Outlook's shorten-all-events option, working hours, focus time and booking pages, and builds the ops lead's defaults row by row.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 4 of 6 · learn-inbox-calendar-systems-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="03-filters-and-rules.html">← Prev: Filters and rules: the search operators behind them</a> &nbsp;·&nbsp; <a href="05-calendar-defaults.html">Next: Calendar defaults: meeting length, buffers, working hours, focus time →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/ics-sample.js?v=1"></script>
+<script src="../assets/ics-live.js?v=3"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

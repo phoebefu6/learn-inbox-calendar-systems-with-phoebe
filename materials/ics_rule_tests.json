@@ -1,0 +1,981 @@
+[
+{
+"q": "from:ostranderbank.example",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "from:ostranderbank.example",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "from:priya",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "from:\"Priya Nair\"",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "from:nair",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "from:no-reply",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "from:noreply",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": true
+},
+{
+"q": "to:ops@corrievane.example",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": true
+},
+{
+"q": "to:ada",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": true
+},
+{
+"q": "to:ben",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "subject:invoice",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "subject:invoice",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "subject:deposit",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "subject:quote",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "subject:(invoice query)",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "subject:(invoice sales)",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "subject:{sales invoice}",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "subject:{sales summary}",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "has:attachment",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "has:attachment",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "has:drive",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": "error"
+},
+{
+"q": "filename:pdf",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "filename:xlsx",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "filename:contract",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "older_than:7d",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": true
+},
+{
+"q": "older_than:7d",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "older_than:1m",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "newer_than:1d",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "newer_than:1d",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "older_than:7w",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": "error"
+},
+{
+"q": "label:clients",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true,
+"labels": [
+"clients"
+]
+},
+{
+"q": "label:clients",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "label:\"Venues & suppliers\"",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true,
+"labels": [
+"venues-suppliers"
+]
+},
+{
+"q": "is:unread",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "is:unread",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "is:read",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": true
+},
+{
+"q": "is:starred",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": "error"
+},
+{
+"q": "-from:noreply",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "-from:noreply",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "-subject:{invoice sales}",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "from:ticketdesk OR from:ostranderbank",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "from:ticketdesk OR from:ostranderbank",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": true
+},
+{
+"q": "from:mirelle OR from:greyfield",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "{tickets deposit}",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": true
+},
+{
+"q": "{refund venue}",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "\"tickets sold\"",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": true
+},
+{
+"q": "\"sold tickets\"",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "deposit quote",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "deposit tickets",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "deposit AND quote",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "(from:ticketdesk OR subject:invoice) is:unread",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "(from:ticketdesk OR subject:invoice) is:unread",
+"mail": {
+"name": "TicketDesk",
+"from": "noreply@ticketdesk.example",
+"subject": "Daily sales summary",
+"snippet": "142 tickets sold yesterday",
+"att": [],
+"age": 12,
+"unread": false,
+"to": [
+"ops@corrievane.example"
+],
+"cc": [
+"ada@corrievane.example"
+]
+},
+"expect": false
+},
+{
+"q": "subject:invoice from:greyfield OR from:ostranderbank",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": true
+},
+{
+"q": "subject:sales from:greyfield OR from:ostranderbank",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": false
+},
+{
+"q": "bogus:thing",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": "error"
+},
+{
+"q": "(from:a",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": "error"
+},
+{
+"q": "\"open quote",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": "error"
+},
+{
+"q": "from:",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": "error"
+},
+{
+"q": "a OR",
+"mail": {
+"name": "Priya Nair",
+"from": "priya@ostranderbank.example",
+"subject": "Invoice query: deposit amount",
+"snippet": "The deposit on the invoice does not match the quote",
+"att": [
+"contract-signed.pdf"
+],
+"age": 0,
+"unread": true
+},
+"expect": "error"
+}
+]

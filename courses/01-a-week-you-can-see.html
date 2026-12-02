@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. The settings layer: the filters, labels and calendar defaults your mail and calendar apps run before you read anything. Audit the constructed Corrie & Vane ops lead's settings and measure where her week leaks.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="A week you can see: the settings layer - learn inbox calendar systems with phoebe">
+<meta property="og:description" content="Session 1 of 6. What your inbox and calendar can do before you read anything, and a settings audit you can run on your own today.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/courses/01-a-week-you-can-see.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A week you can see: the settings layer - learn inbox calendar systems with phoebe">
+<meta name="twitter:description" content="Session 1 of 6. The settings layer and a settings audit you can run today.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 1 · A week you can see: the settings layer - learn inbox calendar systems with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=3">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-inbox-calendar-systems-with-phoebe</a> / Session 1 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Inbox &amp; Calendar Systems with Phoebe · Session 1 of 6</div>
+    <h1>A week you can see: <span class="accent">the settings layer</span></h1>
+    <p class="sub">Your mail app and your calendar both run rules before you open them: which mail lands in the inbox, which label it wears, how long a meeting is when you click a slot, whether anyone can book over your afternoon. Most people never touch those rules, so the defaults decide. Tonight we name that layer, measure what the defaults are costing one person, and run a settings audit on the ops lead of Corrie &amp; Vane, a constructed events agency whose inbox and calendar grew the way most do: by accident.</p>
+    <div class="chip-row">
+      <span class="chip level">🟢 Foundations</span>
+      <span class="chip audience">Anyone with a busy inbox and a full calendar; team leads setting norms</span>
+      <span class="chip audience">No account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · The settings layer and what it leaks</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: the settings audit</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Two questions run through all six sessions. What share of your mail could sort itself? And how much of your week do your calendar defaults give away before anyone books you? We answer both on one running case, the Constructed Corrie &amp; Vane example: a 30-person events agency whose ops lead gets about 180 mails a day from clients, venues, suppliers, the accounts app, colleagues, newsletters and automated alerts, and whose calendar is back-to-back 30- and 60-minute meetings. Each session adds one row to her settings sheet, and session 4 tests the whole sheet on a bench that computes in your browser.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself, in the page</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> A six-row settings audit you can run on your own Gmail or Outlook in fifteen minutes, the ops lead's audit filled in as a worked example, and two baseline numbers to beat: 0 of 180 mails sorted on arrival, and 0 of 5 days with a free block of two hours.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers the settings layer: what the app does before you read</span>
+      <h2>The layer between the stream and you</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Mail and meeting requests arrive as a stream. Between that stream and the moment you look sits a layer of settings that already runs on every item: filters, labels, the inbox itself, default meeting length, buffers, working hours, focus time, a booking page. Nothing in it is clever. It reads the envelope (sender, subject, time) and does exactly what it was told, which is why it can be tested, and why a wrong setting is wrong every single time.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three layers. At the bottom, the incoming stream: about 180 mails a day and 37 meeting requests a week for the constructed Corrie and Vane ops lead. In the middle, the settings layer, which acts before she reads: on mail, filters that label, skip the inbox and mark read; on the calendar, default length and buffer, working hours, focus time with auto-decline, and a booking page. At the top, what reaches her: an inbox and a week. The settings layer is highlighted as the one she can change once and benefit from every day.">
+        <defs>
+          <filter id="s1aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#092D3E" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s1aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F1F27" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1aH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .s1aL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .s1aS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .s1aA { font: 700 11px Inter, sans-serif; fill: #092D3E; }
+          .s1aV { font: 800 13px Inter, sans-serif; fill: #061F2B; }
+          .s1aN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="s1aH" x="30" y="26">THREE LAYERS, ONE YOU CAN CHANGE</text>
+        <text class="s1aS" x="300" y="26">Constructed Corrie &amp; Vane example</text>
+
+        <g filter="url(#s1aSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="60" y="44" width="760" height="52" rx="10" transform="rotate(-0.4 440 70)" fill="#FFFFFF"/>
+          <rect x="60" y="126" width="370" height="78" rx="10" transform="rotate(0.5 245 165)" fill="#F59E7A"/>
+          <rect x="450" y="126" width="370" height="78" rx="10" transform="rotate(-0.5 635 165)" fill="#F59E7A"/>
+          <rect x="60" y="234" width="760" height="44" rx="10" transform="rotate(0.3 440 256)" fill="url(#s1aHc)"/>
+          <path d="M245 232 L245 210" marker-end="url(#s1aAr)"/>
+          <path d="M635 232 L635 210" marker-end="url(#s1aAr)"/>
+          <path d="M245 124 L245 102" marker-end="url(#s1aAr)"/>
+          <path d="M635 124 L635 102" marker-end="url(#s1aAr)"/>
+        </g>
+
+        <text class="s1aA" x="78" y="66">WHAT REACHES HER</text>
+        <text class="s1aL" x="78" y="84">an inbox to read and a week to work in</text>
+        <text class="s1aS" x="520" y="76">what she sees at 09:00 on Monday</text>
+
+        <text class="s1aH" x="78" y="150">Mail settings</text>
+        <text class="s1aL" x="78" y="170">filters: label, skip the inbox,</text>
+        <text class="s1aL" x="78" y="188">mark as read, in order</text>
+        <text class="s1aH" x="468" y="150">Calendar settings</text>
+        <text class="s1aL" x="468" y="170">default length and buffer, working</text>
+        <text class="s1aL" x="468" y="188">hours, focus auto-decline, booking</text>
+
+        <text class="s1aV" x="78" y="261">The stream</text>
+        <rect x="170" y="246" width="430" height="22" rx="6" fill="#FFFFFF"/>
+        <text class="s1aL" x="180" y="261">about 180 mails a day · 37 meeting requests a week</text>
+
+        <text class="s1aN" x="30" y="306">The middle layer runs on every item whether you set it or not. Unset, it runs the defaults.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the highlighted middle layer is set once and then works on every mail and every request, which is why it is worth an evening</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>What the layer can do, and what it should never do<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>It can sort.</strong> Gmail's help describes filters that "send email to a label, or archive, delete, star, or automatically forward your mail". Outlook rules move, flag, categorise and mark. That is triage by envelope, and on a mailbox where most mail comes from known senders, it is most of the triage.</p>
+        <p><strong>It can protect time.</strong> A shorter default meeting length, a buffer, working hours, a focus block that declines invitations, a booking page with limits: each one changes what lands on the calendar before anyone has to say no.</p>
+        <p><strong>It should never decide what matters.</strong> A filter cannot tell "Action required: ticket sales paused" from "New order #24117" if both come from the same no-reply address. The layer moves mail out of sight; a person still has to read what needs reading. Session 4 measures exactly how much important mail a careless rule hides.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Where this stops and AI triage starts<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Everything in these six sessions is a built-in setting: no add-on, no AI, no automation platform. Rules that read only the envelope are the subject here because they are free, exact and testable. Handing triage to a model that reads the whole message is a different trade, with a different way to check it, and it is taught in <a href="https://phoebefu6.github.io/learn-ai-productivity-with-phoebe/courses/02-rules-against-a-judge.html">Learn AI Productivity, session 2: rules against a judge</a>. Counting where your week actually goes before automating any of it is <a href="https://phoebefu6.github.io/learn-ai-productivity-with-phoebe/courses/01-where-your-week-goes.html">session 1 there</a>. Anything that connects two apps (mail to a spreadsheet, a form to a calendar) belongs to <a href="https://phoebefu6.github.io/learn-automation-with-phoebe/">Learn Automation</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Rules that run where you are not.</strong> Microsoft's Outlook help notes that a rule runs on incoming messages after you create it, and that some rules made in classic Outlook are client-side: they only run on the computer where they were made, while Outlook is open. Two people with "the same rule" can get different inboxes. Knowing where your settings run is part of the audit.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers the baseline: what the defaults cost one person</span>
+      <h2>Thursday, as the defaults built it</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Here is the ops lead's Thursday as the calendar tab of the session 4 bench lays it out under her current settings: a 60-minute default for the meetings she sets up, working hours of 08:00 to 19:00, no focus block. No single meeting is unreasonable. Together they leave no gap longer than an hour.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The constructed ops lead's Thursday from 09:00 to 17:30 under her starting settings. Meetings: stand-up 09:00 to 09:30, Ostrander Bank run-through 10:00 to 11:00, print proofs 11:30 to 12:30, Mirelle venue options 13:30 to 14:30, interview prep 14:30 to 15:30, Ardlow Hall walkthrough 16:00 to 17:00, Tovey late call 17:00 to 17:30. Gaps: 30, 30, 60 and 30 minutes. The longest gap is 60 minutes, half of a two-hour block.">
+        <defs>
+          <filter id="s1bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s1bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#092D3E" stroke-width="1" opacity=".5"/></pattern>
+        </defs>
+        <style>
+          .s1bH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .s1bL { font: 600 11px Inter, sans-serif; fill: #0F1F27; }
+          .s1bS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .s1bB { font: 800 11px Inter, sans-serif; fill: #9C3A12; }
+          .s1bV { font: 800 16px Inter, sans-serif; fill: #061F2B; }
+          .s1bN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="s1bH" x="30" y="26">THURSDAY, 09:00 TO 17:30</text>
+        <text class="s1bS" x="210" y="26">computed by the session 4 calendar model; constructed week</text>
+
+        <g filter="url(#s1bSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- rail x = 60 + (minutes after 09:00) * 1.48 -->
+          <path d="M60 150 L815 150"/>
+          <rect x="60" y="112" width="44" height="30" rx="4" fill="#1B5E78"/>
+          <rect x="149" y="112" width="89" height="30" rx="4" fill="#061F2B"/>
+          <rect x="282" y="112" width="89" height="30" rx="4" fill="#1B5E78"/>
+          <rect x="460" y="112" width="89" height="30" rx="4" fill="#061F2B"/>
+          <rect x="549" y="112" width="89" height="30" rx="4" fill="#1B5E78"/>
+          <rect x="682" y="112" width="89" height="30" rx="4" fill="#061F2B"/>
+          <rect x="771" y="112" width="44" height="30" rx="4" fill="#061F2B"/>
+          <rect x="371" y="160" width="89" height="26" rx="4" fill="url(#s1bHc)"/>
+          <path d="M371 206 L549 206" stroke="#9C3A12" stroke-dasharray="6 5"/>
+        </g>
+
+        <text class="s1bS" x="60" y="100" text-anchor="middle">09:00</text>
+        <text class="s1bS" x="238" y="100" text-anchor="middle">11:00</text>
+        <text class="s1bS" x="416" y="100" text-anchor="middle">13:00</text>
+        <text class="s1bS" x="593" y="100" text-anchor="middle">15:00</text>
+        <text class="s1bS" x="771" y="100" text-anchor="middle">17:00</text>
+
+        <text class="s1bL" x="126" y="178" text-anchor="middle">30</text>
+        <text class="s1bL" x="260" y="178" text-anchor="middle">30</text>
+        <text class="s1bH" x="415" y="202" text-anchor="middle">60 min</text>
+        <text class="s1bL" x="660" y="178" text-anchor="middle">30</text>
+        <text class="s1bB" x="460" y="226" text-anchor="middle">a 2-hour block needs this much</text>
+
+        <text class="s1bV" x="60" y="256">60 min</text>
+        <text class="s1bS" x="128" y="256">longest free gap on Thursday; Monday 30, Tue, Wed, Fri 60</text>
+        <text class="s1bN" x="30" y="286">Dark = client or venue. Mid = team and suppliers; two of those three are hers, at her 60-minute default.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - nothing here is a bad meeting; the gaps are what is wrong, and the gaps are made by defaults</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Two baseline numbers, and why these two<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p><strong>Mail: 0 of 180 sorted on arrival.</strong> Every mail lands in the inbox with no label, 150 of them unread, 26 of them important. The number to watch over the next three sessions is not the inbox count; it is how many mails land on the right label, and how many important ones stay where she will see them.</p>
+        <p><strong>Calendar: 0 of 5 days with a free block of two hours.</strong> The longest gap all week is 60 minutes, and 60 minutes of meetings already run past 17:30. Two hours is a working choice for "enough to finish something", not a law; the bench also counts blocks of 90 minutes, and there are none of those either.</p>
+        <p>Both numbers come from the session 4 rule tester on its "No filters" rung, computed in the page over the constructed sample. Your own numbers will differ; the homework measures them.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why a busy calendar is not the same as a full one<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Thursday has 6 hours of meetings in an 8.5-hour core day, so on paper two and a half hours are free. They are free in pieces of 30, 30, 60 and 30 minutes, and the 60-minute piece is the only one long enough to start real work. The question here is the shape of the free time, which settings change, not how much work to plan into it, which is <a href="https://phoebefu6.github.io/learn-time-management-with-phoebe/courses/03-slack-is-not-waste.html">Learn Time Management, session 3</a>.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A default somebody else picked.</strong> In November 2026 Google announced that its old account-wide "Speedy meetings" option was becoming a per-calendar "Event duration &amp; buffer" setting, and that an admin can now set a default buffer for a whole organisation. Whatever your calendar does when you click a slot, at the time of writing someone chose it: you, an admin, or the product team. Session 5 reads that setting at its source.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers the settings sheet: one row per session</span>
+      <h2>The settings sheet, and who set each row</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The running artifact is one page: the ops lead's settings sheet. Every row is a setting, who set it, what it does today, and what it should do. Tonight we fill the "today" column. Each later session fills one more row's "should", and session 6 scores the whole sheet on the bench.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ops lead's settings sheet as a ruled page with six rows and the session that fills each: labels in session 2, filters in session 3, filters tested on the bench in session 4, calendar defaults in session 5, and shortcuts, a scheduling link and a Friday reset in session 6. The today column reads: no labels, no filters, never tested, 60-minute default with no buffer, no shortcuts. Every today value was set by nobody, the product default.">
+        <defs>
+          <filter id="s1cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="37" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+        </defs>
+        <style>
+          .s1cH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .s1cL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .s1cS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .s1cB { font: 800 11px Inter, sans-serif; fill: #9C3A12; }
+          .s1cA { font: 700 11px Inter, sans-serif; fill: #092D3E; }
+          .s1cN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="s1cH" x="30" y="26">THE OPS LEAD'S SETTINGS SHEET</text>
+        <text class="s1cS" x="246" y="26">Constructed Corrie &amp; Vane example; the today column, filled tonight</text>
+
+        <g filter="url(#s1cSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="40" y="44" width="800" height="236" rx="10" transform="rotate(-0.3 440 162)" fill="#FFFFFF"/>
+          <path d="M40 78 L840 78"/>
+          <path d="M210 44 L210 280"/>
+          <path d="M520 44 L520 280"/>
+          <path d="M700 44 L700 280"/>
+          <rect x="532" y="88" width="156" height="182" rx="8" fill="#FDEEE6" stroke="none"/>
+        </g>
+
+        <text class="s1cA" x="56" y="66">ROW</text>
+        <text class="s1cA" x="224" y="66">TODAY</text>
+        <text class="s1cA" x="534" y="66">SET BY</text>
+        <text class="s1cA" x="714" y="66">FILLED IN</text>
+
+        <text class="s1cL" x="56" y="104">Labels</text>
+        <text class="s1cS" x="224" y="104">none; everything in one inbox</text>
+        <text class="s1cB" x="544" y="104">nobody</text>
+        <text class="s1cL" x="714" y="104">session 2</text>
+
+        <text class="s1cL" x="56" y="134">Filters</text>
+        <text class="s1cS" x="224" y="134">none; 0 of 180 sorted</text>
+        <text class="s1cB" x="544" y="134">nobody</text>
+        <text class="s1cL" x="714" y="134">session 3</text>
+
+        <text class="s1cL" x="56" y="164">Tested</text>
+        <text class="s1cS" x="224" y="164">never; hidden mail unknown</text>
+        <text class="s1cB" x="544" y="164">nobody</text>
+        <text class="s1cL" x="714" y="164">session 4</text>
+
+        <text class="s1cL" x="56" y="194">Meeting length</text>
+        <text class="s1cS" x="224" y="194">60 min default, no buffer</text>
+        <text class="s1cB" x="544" y="194">product default</text>
+        <text class="s1cL" x="714" y="194">session 5</text>
+
+        <text class="s1cL" x="56" y="224">Hours and focus</text>
+        <text class="s1cS" x="224" y="224">08:00 to 19:00, no focus block</text>
+        <text class="s1cB" x="544" y="224">she typed it once</text>
+        <text class="s1cL" x="714" y="224">session 5</text>
+
+        <text class="s1cL" x="56" y="254">Habits</text>
+        <text class="s1cS" x="224" y="254">no shortcuts, no link, no reset</text>
+        <text class="s1cB" x="544" y="254">nobody</text>
+        <text class="s1cL" x="714" y="254">session 6</text>
+
+        <text class="s1cN" x="30" y="312">Five of six rows were set by nobody. That is the normal state of a settings layer, not a personal failing.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the shaded column is the finding: almost every setting that shapes her day was chosen by default, not by her</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Personal settings and shared norms<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Half of the sheet is personal: her labels, her filters, her shortcuts. The other half only works if the team agrees. A focus block that auto-declines is a polite wall if colleagues know when it is and an insult if they do not. A shorter default meeting length helps most when the people inviting her use it too, because the bench's model is honest about this: a buffer only changes meetings you organise yourself.</p>
+        <p>That is the team path through these sessions. A team lead can set three shared norms and get more than any one person's settings: shared label names for shared work, one default meeting length, and a no-meeting block the team protects together.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Why one sheet, written down<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Settings are invisible by design: once set, they disappear into the app. A filter written eighteen months ago for a supplier you no longer use still runs on every mail. Writing the sheet down, with the reason for each row, is what lets you find that filter again, review it on a Friday (session 6) and copy the good rows to a colleague. Gmail can export filters as an .xml file you can read in a text editor, which is a handy backup of the filter rows, though not of the reasons.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Where the settings live, at the time of writing.</strong> Gmail: the gear, then See all settings, then Filters and Blocked Addresses for filters, and Labels for labels. Google Calendar: the gear, then Settings, then Working hours under General, and Event duration &amp; buffer under each calendar. New Outlook: Settings, then Mail, then Rules; Settings, then Calendar. Menu names change; the categories do not.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>The settings audit</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">You will audit the ops lead first, from the sheet above and the facts below, and then run the same six rows on your own mail and calendar if you have them open. No account is needed for the worked example; applying anything to your own Gmail or Outlook is optional homework.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The audit as a funnel from what you can count to what you decide. Step one counts the stream: mails a day and meeting requests a week. Step two lists the settings in place: filters, labels, default length, working hours, focus time. Step three marks who set each: you, an admin or the product default. Step four scores six rows from 0 to 2. Step five picks the one row to fix first, which for the ops lead is a label scheme.">
+        <defs>
+          <filter id="s1dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="41" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <marker id="s1dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F1F27" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s1dH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .s1dL { font: 600 11px Inter, sans-serif; fill: #0F1F27; }
+          .s1dS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .s1dW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .s1dN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="s1dH" x="30" y="26">FIVE STEPS, FIFTEEN MINUTES</text>
+
+        <g filter="url(#s1dSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="60" width="150" height="150" rx="10" transform="rotate(-0.8 105 135)" fill="#FFFFFF"/>
+          <rect x="200" y="74" width="150" height="122" rx="10" transform="rotate(0.6 275 135)" fill="#FFFFFF"/>
+          <rect x="370" y="86" width="150" height="98" rx="10" transform="rotate(-0.5 445 135)" fill="#EAF4F7"/>
+          <rect x="540" y="96" width="150" height="78" rx="10" transform="rotate(0.5 615 135)" fill="#EAF4F7"/>
+          <rect x="710" y="104" width="150" height="62" rx="10" transform="rotate(-0.6 785 135)" fill="#092D3E"/>
+          <path d="M182 135 L194 135" marker-end="url(#s1dAr)"/>
+          <path d="M352 135 L364 135" marker-end="url(#s1dAr)"/>
+          <path d="M522 135 L534 135" marker-end="url(#s1dAr)"/>
+          <path d="M692 135 L704 135" marker-end="url(#s1dAr)"/>
+        </g>
+
+        <text class="s1dH" x="44" y="88">1 · Count</text>
+        <text class="s1dS" x="44" y="108">mails a day,</text>
+        <text class="s1dS" x="44" y="124">requests a week,</text>
+        <text class="s1dS" x="44" y="140">unread right now</text>
+        <text class="s1dL" x="44" y="176">180 · 37 · 150</text>
+
+        <text class="s1dH" x="214" y="100">2 · List</text>
+        <text class="s1dS" x="214" y="120">filters, labels,</text>
+        <text class="s1dS" x="214" y="136">length, hours,</text>
+        <text class="s1dS" x="214" y="152">focus, booking</text>
+
+        <text class="s1dH" x="384" y="112">3 · Who set it</text>
+        <text class="s1dS" x="384" y="132">you, an admin,</text>
+        <text class="s1dS" x="384" y="148">or the default</text>
+
+        <text class="s1dH" x="554" y="124">4 · Score</text>
+        <text class="s1dS" x="554" y="144">six rows, 0 to 2</text>
+
+        <text class="s1dW" x="724" y="132">5 · Fix one</text>
+        <text class="s1dW" x="724" y="150">row first</text>
+
+        <text class="s1dN" x="30" y="252">The funnel narrows on purpose. An audit that ends with twelve fixes ends with none; it should end with one.</text>
+        <text class="s1dS" x="30" y="274">Numbers in step 1 are the constructed ops lead's. Yours will differ.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - count, list, attribute, score, then fix exactly one row: the audit is designed to end in a single next step</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Count the stream.</strong> For the ops lead the counts are given. For yourself, use the search box: <code>newer_than:1d</code> shows roughly a day of mail; count meeting requests in last week's calendar. Write three numbers: mails a day, requests a week, unread right now.</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · the ops lead's counts (Constructed Corrie &amp; Vane example)</span>Mails in the inbox this morning   180  (150 unread, 25 older than today)
+Of those, important today          26
+Meeting requests this week         37  (17 fixed by clients, venues, the team;
+                                         20 movable, 13 of them hers)</div>
+      </div>
+      <div class="step">
+        <p><strong>List the settings in place.</strong> Open each place from Part 3's "Real world" box and write down what is there. Most people find fewer than three filters, a handful of labels they made once, and calendar settings they have never opened.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · the ops lead's list</span>Filters                0
+Labels                 0 of her own (the system ones: Inbox, Sent, Spam...)
+Default event length   60 minutes
+Buffer                 none
+Working hours          08:00 to 19:00, Monday to Friday
+Focus time             none
+Booking page           none; clients email to find a slot</div>
+      </div>
+      <div class="step">
+        <p><strong>Mark who set each one.</strong> You, an admin, or the product default. The ops lead set her working hours herself, years ago, to cover early load-ins. Everything else is a default nobody chose.</p>
+      </div>
+      <div class="step">
+        <p><strong>Score six rows.</strong> Use the scorecard below: 0 not yet, 1 partly, 2 solid. The ops lead scores 0 on five rows and 1 on working hours (set, but set to cover the exception rather than the rule). Then score yourself.</p>
+      </div>
+      <div class="step">
+        <p><strong>Pick one row to fix first.</strong> For the ops lead it is labels: filters need somewhere to put mail, and session 2 builds a six-label scheme. Write your own first row at the top of your sheet, with today's date.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · the top of the ops lead's settings sheet</span>Settings sheet, ops lead, Corrie &amp; Vane   (audit: session 1)
+Baseline: 0 of 180 sorted · 0 of 5 days with a 2-hour block
+First fix: a label scheme that matches how I look things up (session 2)</div>
+      </div>
+    </div>
+
+    <div class="scorecard" data-title="Settings audit: six rows" data-foot="Score the ops lead first, then yourself. A row at 0 is a decision a product default is making for you.">
+      <div class="sc-row"><div class="sc-q">Labels or folders match how you look things up
+        <em>A handful you actually use, named for what you search or act on; not forty from 2019.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Filters sort mail from known senders on arrival
+        <em>Clients, suppliers, apps and newsletters labelled without you touching them.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Every filter that skips the inbox has been tested
+        <em>You know what it would hide. "I think it is fine" scores 0.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Default meeting length and buffer are chosen
+        <em>By you or your team, not left at whatever the product shipped with.</em></div></div>
+      <div class="sc-row"><div class="sc-q">Working hours and a focus block are set, and the block is defended
+        <em>Hours that match your real day; a block that auto-declines, so it survives the week.</em></div></div>
+      <div class="sc-row"><div class="sc-q">A weekly habit keeps the layer honest
+        <em>Shortcuts you use, a scheduling link with limits, a short Friday review of the sheet.</em></div></div>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Audit before you add.</strong> The urge after an evening like this is to create twenty filters. Resist it until session 3. Filters written before a label scheme exists end up inventing one label each, and a mailbox with forty labels has moved the clutter, not removed it.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 2</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Run the six-row audit on your own mail and calendar.</strong> Write your scores and who set each row.</li>
+      <li><strong>Measure your two baselines.</strong> Of yesterday's mail, how many landed somewhere other than the inbox without you touching them? Last week, how many days had a free block of two hours between 09:00 and 17:30?</li>
+      <li><strong>Find one setting someone else chose.</strong> A default meeting length, an admin policy, a rule a colleague set up for you. Note what it does today.</li>
+      <li><strong>Watch how you look things up.</strong> For two days, each time you go looking for an old mail, note whether you searched, scrolled or opened a folder or label. Session 2 starts from that list.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 1 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">1 · Which of these belongs to the settings layer taught here?</p>
+      <button class="qopt" type="button">A · An AI assistant that reads each mail and drafts a reply</button>
+      <button class="qopt" type="button">B · A Zapier flow that copies invoices into a spreadsheet</button>
+      <button class="qopt" type="button">C · A Gmail filter that labels mail from a client's domain, and a focus block that auto-declines invitations</button>
+      <button class="qopt" type="button">D · A decision about which projects to say no to this quarter</button>
+      <p class="qwhy">Built-in rules that act on the envelope before you read: filters, labels, defaults, working hours, focus time. AI drafting is AI Productivity, cross-app flows are Automation, and what to say no to is Time Management.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="0">
+      <p class="qtext">2 · The ops lead's Thursday has two and a half hours without meetings in its core day, yet the bench counts 0 of 5 days with a two-hour block. How?</p>
+      <button class="qopt" type="button">A · The free time comes in pieces of 30, 30, 60 and 30 minutes, so no single gap is long enough; the shape of free time is what the settings change</button>
+      <button class="qopt" type="button">B · The bench does not count lunch</button>
+      <button class="qopt" type="button">C · The calendar is set to 08:00 to 19:00, so the core day is longer</button>
+      <button class="qopt" type="button">D · Thursday is a constructed outlier and the other days are fine</button>
+      <p class="qwhy">The longest gap all week is 60 minutes. Fragmentation, not total load, is what a shorter default and a defended block attack in sessions 4 and 5.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">3 · Five of the six rows on the ops lead's sheet were set by nobody. What should the audit end with?</p>
+      <button class="qopt" type="button">A · Twenty new filters written tonight</button>
+      <button class="qopt" type="button">B · Switching to a different mail app</button>
+      <button class="qopt" type="button">C · A message to IT asking for new settings</button>
+      <button class="qopt" type="button">D · One row to fix first, with a reason, at the top of the settings sheet</button>
+      <p class="qwhy">An audit that ends in a dozen fixes usually ends in none. For the ops lead the first row is labels, because filters need somewhere to put mail.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">What a Gmail filter can do</span><span class="note">Gmail Help, "Create rules to filter your emails", read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Where Outlook rules run</span><span class="note">Microsoft Support, "Manage email messages by using rules in Outlook", read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Event duration &amp; buffer replaces Speedy meetings</span><span class="note">Google Workspace Updates, 2026-11-16, read 2026-12-02; session 5 covers it in full</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Gmail filter export</span><span class="note">Gmail Help: export gives an .xml file you can edit in a text editor, read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The settings layer and the six-row audit</span><span class="note">A working frame for these sessions, not a published standard</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Corrie &amp; Vane baseline</span><span class="note">Constructed example; numbers computed by the session 4 rule tester on its "No filters" rung</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 1 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>The settings layer</b><span>Filters, labels, inbox, default length, buffer, working hours, focus time, booking page. It runs whether you set it or not.</span></div>
+      <div class="cheat-item"><b>It reads the envelope</b><span>Sender, subject, time. Exact and testable, and blind to what a mail means.</span></div>
+      <div class="cheat-item"><b>Two baselines</b><span>Share of mail sorted on arrival. Days a week with a free two-hour block.</span></div>
+      <div class="cheat-item"><b>Shape, not total</b><span>Two and a half free hours in short pieces is no free time for real work.</span></div>
+      <div class="cheat-item"><b>Who set it?</b><span>You, an admin, or the product default. Most rows say default.</span></div>
+      <div class="cheat-item"><b>End with one fix</b><span>The audit picks one row to change first. Write it at the top of the sheet.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>Filters need somewhere to put mail. Session 2 builds the ops lead's six labels, and takes on the honest argument underneath: researchers disagree about whether filing mail pays off at all when search is this good, and the answer changes what a label is for.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 1 of 6 · learn-inbox-calendar-systems-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="02-labels-that-fit-how-you-look.html">Next: Labels and folders that fit how you look things up →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

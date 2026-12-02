@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Six sessions on the settings layer of your mail and calendar: labels, filters and rules that sort mail before you read it, and calendar defaults that leave room to work. A rule tester computes it all in your browser. Free, by Phoebe Fu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Learn Inbox &amp; Calendar Systems with Phoebe">
+<meta property="og:description" content="A week you can see: the settings that hold it. Labels, filters and rules that sort mail before you read it, and calendar defaults that leave room to work.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Inbox &amp; Calendar Systems with Phoebe">
+<meta name="twitter:description" content="Filters tested on 180 constructed mails and calendar defaults run on a constructed week, in your browser.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Learn Inbox &amp; Calendar Systems with Phoebe</title>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<style>
+
+  .stats-row { display: flex; gap: 2.4rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 2.1rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: .72rem; opacity: 1; text-transform: uppercase; letter-spacing: .09em; font-weight: 600; }
+
+  .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .course-card {
+    border: 1px solid var(--hairline);
+    border-top: 4px solid var(--diff, var(--indigo));
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #fff;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .15s ease;
+    position: relative;
+  }
+  .course-card:hover { border-color: var(--indigo-soft); border-top-color: var(--diff, var(--indigo)); box-shadow: 0 8px 28px rgba(var(--shadow-rgb),.16); transform: translateY(-3px); }
+  .course-card .cicon { font-size: 1.7rem; line-height: 1; }
+  .course-card .cnum { font-size: .72rem; font-weight: 700; color: var(--indigo); text-transform: uppercase; letter-spacing: .1em; }
+  .course-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+  .course-card p { font-size: .85rem; color: var(--muted); flex: 1; }
+  .course-card .meta { display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  .diff-legend { display: flex; gap: 1rem; margin-top: 1.6rem; font-size: .74rem; color: var(--muted); font-weight: 600; flex-wrap: wrap; }
+  .diff-legend i { display: inline-block; width: .85rem; height: .35rem; border-radius: 999px; margin-right: .35rem; vertical-align: middle; }
+
+  .paths { margin-top: 2.6rem; }
+  .paths h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .3rem; }
+  .paths .plede { color: var(--muted); font-size: .92rem; margin-bottom: .8rem; }
+  .path { display: flex; gap: .55rem; align-items: center; padding: .75rem 0; border-bottom: .5px solid var(--hairline); flex-wrap: wrap; }
+  .path:last-child { border-bottom: none; }
+  .path b { min-width: 15.5rem; font-size: .9rem; }
+  .path .pstep { background: var(--indigo-50); color: var(--indigo-deep); border-radius: 999px; padding: .16rem .68rem; font-weight: 700; font-size: .8rem; text-decoration: none; transition: all .12s ease; }
+  .path .pstep:hover { background: var(--indigo); color: #fff; }
+  .path .parr { color: var(--muted); font-weight: 700; }
+
+  .mm-section { margin-top: 1.6rem; }
+  .mm-section h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: .2rem; }
+  .mm-section .mm-lede { color: var(--muted); font-size: .92rem; margin-bottom: .4rem; }
+  .mm-wrap { border: 1px solid var(--hairline); border-radius: var(--radius); background: linear-gradient(180deg,#fff,var(--indigo-50)); padding: .6rem; overflow-x: auto; }
+  .mm-svg { width: 100%; height: auto; display: block; max-width: 60rem; margin: 0 auto; min-width: 34rem; }
+  .mm-link { cursor: pointer; text-decoration: none; }
+  .mm-node rect { transition: opacity .15s ease, filter .15s ease; }
+  .mm-node text { pointer-events: none; }
+  .mm-link:hover .mm-node rect { filter: brightness(1.06); }
+  .mm-edge { transition: opacity .15s ease; }
+
+  .not-this { border: 1px solid var(--hairline); border-left: 4px solid var(--amber); border-radius: var(--radius); background: #fff; padding: 1.1rem 1.3rem; margin-top: 1.2rem; }
+  .not-this h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn with Phoebe · Productivity</div>
+    <h1>Learn <span class="accent">Inbox &amp; Calendar Systems</span> with Phoebe</h1>
+    <p class="sub">A week you can see: the settings that hold it. Labels, filters and rules that sort mail before you read it, and calendar defaults that leave room to work. Most people never touch the built-in rules and defaults that would do half their triage and protect their calendar, so the product's defaults decide for them. Six sessions around two questions: what share of your mail could sort itself, and how much of your week do your calendar defaults give away before anyone books you? One running case, the ops lead of a constructed events agency, and a rule tester that runs real Gmail-style filters and a calendar model in your browser.</p>
+    <div class="stats-row">
+      <div class="stat"><b data-count="6">6</b><span>sessions</span></div>
+      <div class="stat"><b data-count="180">180</b><span>constructed mails on the bench</span></div>
+      <div class="stat"><b data-count="59">59</b><span>operator tests, pass and fail</span></div>
+      <div class="stat"><b data-count="37">37</b><span>meeting requests in one week</span></div>
+      <div class="stat"><b data-count="45">45</b><span>min per session</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>The six sessions 🎯 <span style="font-size:.85rem;font-weight:600;color:var(--muted)">· from a settings audit to a settings sheet, tested</span></h2>
+      <p class="plede">The running case is <strong>Corrie &amp; Vane</strong>, a constructed 30-person events agency. Its ops lead gets about 180 mails a day from clients, venues, suppliers, apps and colleagues, and works a back-to-back calendar. Each session adds one row to her settings sheet, and the bench scores the whole sheet.</p>
+    </div>
+
+    <div class="course-grid">
+      <a class="course-card" href="courses/01-a-week-you-can-see.html" style="--diff:#34D399">
+        <span class="cicon">🔭</span>
+        <span class="cnum">Session 1 · foundations</span>
+        <h3>A week you can see: the settings layer</h3>
+        <p>What your mail and calendar apps do before you read anything, what the defaults are costing, and who set them. Build-along: a six-row settings audit of the ops lead, then of yourself.</p>
+        <span class="meta"><span class="pill amber">▶ Start here</span></span>
+      </a>
+      <a class="course-card" href="courses/02-labels-that-fit-how-you-look.html" style="--diff:#34D399">
+        <span class="cicon">🏷️</span>
+        <span class="cnum">Session 2 · foundations</span>
+        <h3>Labels and folders that fit how you look things up</h3>
+        <p>Gmail labels against Outlook folders and categories, why fewer labels win, and the research argument over whether filing pays at all when search is this good. Build-along: a six-label scheme.</p>
+        <span class="meta"><span class="pill">filing or searching</span></span>
+      </a>
+      <a class="course-card" href="courses/03-filters-and-rules.html" style="--diff:#FBBF24">
+        <span class="cicon">🧲</span>
+        <span class="cnum">Session 3 · core</span>
+        <h3>Filters and rules: the search operators behind them</h3>
+        <p>Gmail's search operators and filter actions, Outlook's conditions, actions and exceptions, rule order and "stop processing", and the quiet risk in skip the inbox. Build-along: five filters for the agency inbox.</p>
+        <span class="meta"><span class="pill">the operators</span></span>
+      </a>
+      <a class="course-card" href="courses/04-the-rule-tester.html" style="--diff:#FB923C">
+        <span class="cicon">🧪</span>
+        <span class="cnum">Session 4 · bench night</span>
+        <h3>The rule tester</h3>
+        <p>Your filters run for real over 180 constructed mails, and your calendar defaults over a constructed week. Count important mail hidden and days with a two-hour block, then break both on purpose.</p>
+        <span class="meta"><span class="pill amber">★ the bench</span></span>
+      </a>
+      <a class="course-card" href="courses/05-calendar-defaults.html" style="--diff:#FB923C">
+        <span class="cicon">🗓️</span>
+        <span class="cnum">Session 5 · stretch</span>
+        <h3>Calendar defaults: meeting length, buffers, working hours, focus time</h3>
+        <p>Google's new Event duration &amp; buffer, Outlook's shorter meetings, working hours, focus time that declines, and booking pages, each read at its help page. Build-along: defaults that free a two-hour block every day.</p>
+        <span class="meta"><span class="pill">room to work</span></span>
+      </a>
+      <a class="course-card" href="courses/06-shortcuts-links-and-a-weekly-reset.html" style="--diff:#F87171">
+        <span class="cicon">⌨️</span>
+        <span class="cnum">Session 6 · capstone</span>
+        <h3>Shortcuts, scheduling links and a weekly reset</h3>
+        <p>The keyboard shortcuts worth learning first, scheduling link etiquette, and a ten-minute Friday reset that keeps the settings honest. Capstone: the ops lead's settings sheet, scored on the bench.</p>
+        <span class="meta"><span class="pill amber">🔒 final scorecard</span></span>
+      </a>
+    </div>
+
+    <div class="diff-legend">
+      <span><i style="background:#34D399"></i>foundations</span>
+      <span><i style="background:#FBBF24"></i>core</span>
+      <span><i style="background:#FB923C"></i>stretch and bench</span>
+      <span><i style="background:#F87171"></i>capstone</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>Your passport 🎫</h2>
+      <p class="plede">Clear all three quiz questions in a session and it gets stamped. Six stamps means you can audit your own settings layer, design labels for how you look things up, write and test filters in Gmail's search language, choose calendar defaults that protect real work, and keep the whole layer honest with a short weekly review. Stamps live in this browser only.</p>
+    </div>
+    <div class="pp-strip"></div>
+  </section>
+
+  <section class="section">
+    <div class="not-this">
+      <h3>What this is not, so you land in the right place 🧭</h3>
+      <table class="clean">
+        <tr><th>If your question is</th><th>Go here instead</th></tr>
+        <tr><td>Should an AI read and triage my mail, and how do I check it?</td><td><a href="https://phoebefu6.github.io/learn-ai-productivity-with-phoebe/">AI Productivity ↗</a></td></tr>
+        <tr><td>What should I schedule at all, how long will it take, and when do I say no?</td><td><a href="https://phoebefu6.github.io/learn-time-management-with-phoebe/">Time Management ↗</a></td></tr>
+        <tr><td>How do I connect my mail to a spreadsheet, a form or another app?</td><td><a href="https://phoebefu6.github.io/learn-automation-with-phoebe/">Automation ↗</a></td></tr>
+        <tr><td>Why do I lose focus, and how do I keep a deep-work block once I have one?</td><td><a href="https://phoebefu6.github.io/learn-focus-with-phoebe/">Focus ↗</a></td></tr>
+        <tr><td><strong>I want my mail to sort itself where it safely can, and my calendar to leave room to work, using the settings I already have.</strong></td><td><strong>you are in the right place</strong></td></tr>
+      </table>
+      <p style="margin-top:.7rem;font-size:.86rem;color:var(--muted)"><strong>Built-in settings only.</strong> Labels, filters, rules, default lengths, buffers, working hours, focus time and booking pages in Gmail, Google Calendar and Outlook. No add-ons, no AI, no automation platform.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths">
+      <h2>Choose your path 🗺️</h2>
+      <p class="plede">Three doors into the same idea: the settings layer runs on every mail and every request whether you set it or not, so set it once, test it, and review it.</p>
+      <div class="path"><b>📥 My inbox runs my day</b>
+        <a class="pstep" href="courses/01-a-week-you-can-see.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-labels-that-fit-how-you-look.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/03-filters-and-rules.html">3</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-the-rule-tester.html">4</a>
+        <span style="font-size:.82rem;color:var(--muted)">audit, label, filter, then test what your filters hide</span>
+      </div>
+      <div class="path"><b>📅 My calendar has no room left</b>
+        <a class="pstep" href="courses/01-a-week-you-can-see.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-calendar-defaults.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/04-the-rule-tester.html">4</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-shortcuts-links-and-a-weekly-reset.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">baseline, defaults, run them on the bench, keep them with a weekly reset</span>
+      </div>
+      <div class="path"><b>👥 I set norms for a team</b>
+        <a class="pstep" href="courses/01-a-week-you-can-see.html">1</a><span class="parr">→</span>
+        <a class="pstep" href="courses/02-labels-that-fit-how-you-look.html">2</a><span class="parr">→</span>
+        <a class="pstep" href="courses/05-calendar-defaults.html">5</a><span class="parr">→</span>
+        <a class="pstep" href="courses/06-shortcuts-links-and-a-weekly-reset.html">6</a>
+        <span style="font-size:.82rem;color:var(--muted)">shared label names, one default meeting length, a protected no-meeting block</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="paths" style="margin-top:0">
+      <h2>What is honest here 🧾</h2>
+      <p class="plede">The mail tester computes for real; the calendar tab is a model with its rules printed; the running case is constructed and labelled; every vendor setting is read at its help page and dated, because these menus change.</p>
+    </div>
+    <table class="clean">
+      <tr><th>Claim</th><th>Status</th></tr>
+      <tr><td>Matches, labels, hidden mail and inbox counts on the mail tab</td><td><strong>Really computed</strong> in your browser by a parser for a documented subset of Gmail's search operators, each with tests that pass and tests that must fail; a Python twin prints identical numbers on every preset</td></tr>
+      <tr><td>Free blocks, declined and moved meetings on the calendar tab</td><td><strong>Modelled:</strong> a written-down rule for how requests land; the rebooking behaviour is an assumption, labelled on the widget</td></tr>
+      <tr><td>Corrie &amp; Vane, its 180 mails, its week of requests, which mails are "important"</td><td><strong>Constructed</strong> for teaching and labelled on every page; fictional senders on the reserved .example domain</td></tr>
+      <tr><td>Gmail, Google Calendar and Outlook settings</td><td><strong>Read at their help pages</strong> in December 2026 and dated; Google's Event duration &amp; buffer setting was announced on 16 November 2026</td></tr>
+      <tr><td>"Filing mail is a waste of time"</td><td><strong>Contested:</strong> one large field study found search beat folders, a later diary study found work mail is still found through folders; both are taught</td></tr>
+    </table>
+  </section>
+
+  <section class="section mm-section">
+    <h2>The knowledge map 🧠</h2>
+    <p class="mm-lede">The whole settings layer at a glance - hover a session to spotlight its concepts, click any node to jump in.</p>
+    <div class="mm-wrap"><div id="mindmap"></div></div>
+  </section>
+
+  <footer class="pagefoot">
+    <span>learn-inbox-calendar-systems-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span>Neighbours on the shelf: <a href="https://phoebefu6.github.io/learn-time-management-with-phoebe/">Time Management ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-ai-productivity-with-phoebe/">AI Productivity ↗</a> &nbsp;·&nbsp; <a href="https://phoebefu6.github.io/learn-focus-with-phoebe/">Focus ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+window.MINDMAP_DATA = {
+ "title": "Inbox &\nCalendar Systems",
+ "centerColor": "#061F2B",
+ "sessions": [
+  {
+   "label": "A week you\ncan see",
+   "href": "courses/01-a-week-you-can-see.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "The settings layer",
+     "href": "courses/01-a-week-you-can-see.html"
+    },
+    {
+     "label": "Shape of free time",
+     "href": "courses/01-a-week-you-can-see.html"
+    },
+    {
+     "label": "The six-row audit",
+     "href": "courses/01-a-week-you-can-see.html"
+    }
+   ]
+  },
+  {
+   "label": "Labels that fit\nhow you look",
+   "href": "courses/02-labels-that-fit-how-you-look.html",
+   "color": "#34D399",
+   "concepts": [
+    {
+     "label": "Labels vs folders",
+     "href": "courses/02-labels-that-fit-how-you-look.html"
+    },
+    {
+     "label": "Filing or searching",
+     "href": "courses/02-labels-that-fit-how-you-look.html"
+    },
+    {
+     "label": "A six-label scheme",
+     "href": "courses/02-labels-that-fit-how-you-look.html"
+    }
+   ]
+  },
+  {
+   "label": "Filters\nand rules",
+   "href": "courses/03-filters-and-rules.html",
+   "color": "#FBBF24",
+   "concepts": [
+    {
+     "label": "Search operators",
+     "href": "courses/03-filters-and-rules.html"
+    },
+    {
+     "label": "Order and stop rules",
+     "href": "courses/03-filters-and-rules.html"
+    },
+    {
+     "label": "Skip the inbox risk",
+     "href": "courses/03-filters-and-rules.html"
+    }
+   ]
+  },
+  {
+   "label": "The rule\ntester",
+   "href": "courses/04-the-rule-tester.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "Important mail hidden",
+     "href": "courses/04-the-rule-tester.html"
+    },
+    {
+     "label": "Label before you skip",
+     "href": "courses/04-the-rule-tester.html"
+    },
+    {
+     "label": "Break it on purpose",
+     "href": "courses/04-the-rule-tester.html"
+    }
+   ]
+  },
+  {
+   "label": "Calendar\ndefaults",
+   "href": "courses/05-calendar-defaults.html",
+   "color": "#FB923C",
+   "concepts": [
+    {
+     "label": "Duration and buffer",
+     "href": "courses/05-calendar-defaults.html"
+    },
+    {
+     "label": "Working hours warn",
+     "href": "courses/05-calendar-defaults.html"
+    },
+    {
+     "label": "Focus time declines",
+     "href": "courses/05-calendar-defaults.html"
+    }
+   ]
+  },
+  {
+   "label": "Shortcuts, links,\nweekly reset",
+   "href": "courses/06-shortcuts-links-and-a-weekly-reset.html",
+   "color": "#F87171",
+   "concepts": [
+    {
+     "label": "Eight keys first",
+     "href": "courses/06-shortcuts-links-and-a-weekly-reset.html"
+    },
+    {
+     "label": "Scheduling link manners",
+     "href": "courses/06-shortcuts-links-and-a-weekly-reset.html"
+    },
+    {
+     "label": "The Friday reset",
+     "href": "courses/06-shortcuts-links-and-a-weekly-reset.html"
+    }
+   ]
+  }
+ ]
+};
+</script>
+<script src="assets/mindmap.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
+</body>
+</html>

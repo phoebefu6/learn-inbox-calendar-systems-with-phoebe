@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 5 of 6. Calendar defaults read at their source: Google's Event duration & buffer, Outlook's shorten-all-events option, working hours, focus time with auto-decline and booking pages. Then set the defaults that free a 2-hour block every day for the constructed Corrie & Vane ops lead.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Calendar defaults: meeting length, buffers, working hours, focus time - learn inbox calendar systems with phoebe">
+<meta property="og:description" content="Session 5 of 6. The four calendar defaults that decide your week before anyone books you, and which one actually defends a block.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/courses/05-calendar-defaults.html">
+<meta property="og:image" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calendar defaults: meeting length, buffers, working hours, focus time - learn inbox calendar systems with phoebe">
+<meta name="twitter:description" content="Session 5 of 6. Meeting length, buffers, working hours and focus time, read at source and tested on a calendar model.">
+<meta name="twitter:image" content="https://phoebefu6.github.io/learn-inbox-calendar-systems-with-phoebe/assets/og-cover.png">
+<!-- social:end -->
+<title>Session 5 · Calendar defaults: meeting length, buffers, working hours, focus time - learn inbox calendar systems with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=3">
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="crumb"><a href="../index.html">learn-inbox-calendar-systems-with-phoebe</a> / Session 5 of 6</span>
+    <button class="btn" id="toggle-all" type="button">Expand all</button>
+    <button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="eyebrow">Learn Inbox &amp; Calendar Systems with Phoebe · Session 5 of 6</div>
+    <h1>Calendar defaults: <span class="accent">meeting length, buffers, working hours, focus time</span></h1>
+    <p class="sub">Every time you click an empty slot, your calendar makes four decisions for you: how long the meeting is, whether it leaves a gap, whether the hour is inside your working day, and whether anything is allowed to land on your afternoon. Tonight we read each of those settings at its vendor help page, sort the ones that only warn from the one that actually says no, and set the ops lead's defaults until her week has a free two-hour block every single day.</p>
+    <div class="chip-row">
+      <span class="chip level">🟠 Stretch</span>
+      <span class="chip audience">Anyone with a busy inbox and a full calendar; team leads setting norms</span>
+      <span class="chip audience">No account needed</span>
+      <span class="chip time">45 min</span>
+    </div>
+    <div class="agenda">
+      <span class="a1" style="flex:1">0-3 · Welcome</span>
+      <span class="a2" style="flex:4">3-18 · Four defaults, read at source</span>
+      <span class="a3" style="flex:5">18-40 · Build-along: defaults that free a 2-hour block</span>
+      <span class="a4" style="flex:1">40-45 · Q&amp;A</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="section" id="intro">
+    <div class="section-kicker">
+      <span class="klabel">Part 0</span>
+      <h2>Where we start</h2>
+    </div>
+    <p class="lede">Session 1 measured the ops lead's calendar: 0 of 5 days with a free block of two hours, a longest gap of 30 to 60 minutes every day, and 60 minutes of meetings already running past 17:30. Session 4 drove the calendar tab of the rule tester and watched those numbers move. Tonight we slow down and read each setting at its source, so that when you change your own calendar you know which switch does what, and which switch only looks like it does something. The running case is still the Constructed Corrie &amp; Vane example: an events agency ops lead with 37 meeting requests a week, 13 of them meetings she organises herself.</p>
+
+    <div class="legend">
+      <span class="pill">🎫 Clear all three quiz questions to stamp your passport</span>
+      <span class="pill">Live = presented in the 45 minutes</span>
+      <span class="pill">Self-study = the full depth, after class</span>
+      <span class="pill">★ Build-along = do it yourself, in the page</span>
+    </div>
+
+    <div class="callout win">
+      <p><strong>★ What you walk out with tonight.</strong> The defaults rows of the ops lead's settings sheet (length, buffer, working hours, a focus block that declines), the bench numbers that justify each one, and the four settings to check on your own calendar, with the menu path for Google Calendar and Outlook as they stand at the time of writing.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-1">
+    <div class="section-kicker">
+      <span class="klabel">Part 1 · covers default length and buffers</span>
+      <h2>Where the five minutes go</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The cheapest gap in your week is the one your calendar adds for you. In November 2026 Google turned its old account-wide option into a per-calendar setting called Event duration &amp; buffer, and Outlook has long had a way to shorten every event you create. Both do the same mechanical thing: they move a start or an end time by a few minutes so two meetings stop touching. Both also have the same limit, and it is the most useful fact in this Part.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four rows on a time rail from 9:00 to 10:30, each showing two meetings the person creates. With no buffer, a 9:00 to 9:30 meeting is followed straight away by one at 9:30, with no gap. With Google's Start 5 minutes later, they run 9:05 to 9:30 and 9:35 to 10:00, leaving 5 minutes before each. With Google's End 5 minutes earlier, they run 9:00 to 9:25 and 9:30 to 9:55, leaving 5 minutes after each. With Outlook's shorten option, a 60-minute meeting from 9:00 ends early by a number of minutes you choose before the next one at 10:00. Only meetings you create change; invitations from others keep their organiser's length.">
+        <defs>
+          <filter id="s5aSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="51" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s5aHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#092D3E" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s5aAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F1F27" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5aH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .s5aL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .s5aS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .s5aB { font: 800 11px Inter, sans-serif; fill: #9C3A12; }
+          .s5aW { font: 800 12px Inter, sans-serif; fill: #FFFFFF; }
+          .s5aA { font: 700 11px Inter, sans-serif; fill: #092D3E; }
+          .s5aN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="s5aH" x="30" y="26">HOW A BUFFER MOVES A START OR AN END</text>
+        <text class="s5aS" x="340" y="26">two meetings you create, one after the other</text>
+
+        <g filter="url(#s5aSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- rail: x = 200 + (minutes after 9:00) * 7 -->
+          <rect x="200" y="70" width="210" height="34" rx="4" fill="#1B5E78"/>
+          <rect x="410" y="70" width="210" height="34" rx="4" fill="#1B5E78"/>
+
+          <rect x="200" y="134" width="35" height="34" rx="4" fill="#F59E7A"/>
+          <rect x="235" y="134" width="175" height="34" rx="4" fill="#1B5E78"/>
+          <rect x="410" y="134" width="35" height="34" rx="4" fill="#F59E7A"/>
+          <rect x="445" y="134" width="175" height="34" rx="4" fill="#1B5E78"/>
+
+          <rect x="200" y="198" width="175" height="34" rx="4" fill="#1B5E78"/>
+          <rect x="375" y="198" width="35" height="34" rx="4" fill="#F59E7A"/>
+          <rect x="410" y="198" width="175" height="34" rx="4" fill="#1B5E78"/>
+          <rect x="585" y="198" width="35" height="34" rx="4" fill="#F59E7A"/>
+
+          <rect x="200" y="262" width="385" height="34" rx="4" fill="#1B5E78"/>
+          <rect x="585" y="262" width="35" height="34" rx="4" fill="#F59E7A"/>
+          <rect x="620" y="262" width="210" height="34" rx="4" fill="url(#s5aHc)"/>
+        </g>
+
+        <text class="s5aA" x="200" y="60" text-anchor="middle">9:00</text>
+        <text class="s5aA" x="410" y="60" text-anchor="middle">9:30</text>
+        <text class="s5aA" x="620" y="60" text-anchor="middle">10:00</text>
+        <text class="s5aA" x="830" y="60" text-anchor="middle">10:30</text>
+
+        <text class="s5aL" x="30" y="86">None</text>
+        <text class="s5aS" x="30" y="101">Google option</text>
+        <text class="s5aW" x="214" y="92">9:00 to 9:30</text>
+        <text class="s5aW" x="424" y="92">9:30 to 10:00</text>
+        <text class="s5aB" x="200" y="120">no gap: the next meeting starts the minute this one ends</text>
+
+        <text class="s5aL" x="30" y="150">Start 5 minutes later</text>
+        <text class="s5aS" x="30" y="165">Google option</text>
+        <text class="s5aW" x="249" y="156">9:05 to 9:30</text>
+        <text class="s5aW" x="459" y="156">9:35 to 10:00</text>
+        <text class="s5aB" x="200" y="184">5 minutes before each meeting: 9:00 to 9:05 and 9:30 to 9:35</text>
+
+        <text class="s5aL" x="30" y="214">End 5 minutes earlier</text>
+        <text class="s5aS" x="30" y="229">where Speedy users land</text>
+        <text class="s5aW" x="214" y="220">9:00 to 9:25</text>
+        <text class="s5aW" x="424" y="220">9:30 to 9:55</text>
+        <text class="s5aB" x="200" y="248">5 minutes after each meeting: 9:25 to 9:30 and 9:55 to 10:00</text>
+
+        <text class="s5aL" x="30" y="278">Outlook: shorten</text>
+        <text class="s5aS" x="30" y="293">60-minute event</text>
+        <text class="s5aW" x="214" y="284">9:00 to 10:00, ends early</text>
+        <rect x="634" y="268" width="140" height="22" rx="5" fill="#FFFFFF"/>
+        <text class="s5aL" x="644" y="284">next at 10:00</text>
+        <text class="s5aB" x="200" y="312">a number of minutes you choose, set separately for under an hour and an hour or longer</text>
+
+        <text class="s5aN" x="30" y="340">Only meetings you create change. An invitation from someone else keeps its organiser's length.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the highlighted minutes are the gap a buffer buys; without it, back-to-back means the next call starts the second this one ends</figcaption>
+    </figure>
+
+    <details class="card" open>
+      <summary><span class="mode live">Live</span>Event duration &amp; buffer, read at source<span class="mini">3 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Google's Workspace Updates post of 16 November 2026 describes the new setting. At the time of writing it lives per calendar, under <strong>Settings &gt; Settings for my calendars &gt; [your calendar] &gt; Event duration &amp; buffer</strong>, and offers three buffer choices:</p>
+        <p><strong>None.</strong> A 30-minute event at 9:00 runs 9:00 to 9:30. <strong>Start 5 minutes later.</strong> The same slot runs 9:05 to 9:30. <strong>End 5 minutes earlier.</strong> It runs 9:00 to 9:25.</p>
+        <p>People who had the old Speedy meetings option switched on are migrated to End 5 minutes earlier. An admin can set a default for the whole organisation. The post says it is available to all Google Workspace customers, Workspace Individual subscribers and personal Google accounts, and that it rolls out to Rapid Release domains from 16 November 2026 and to Scheduled Release domains from 11 December 2026, taking up to 15 days to appear. So if you look tonight and cannot find it, that may be the rollout, not you.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Speedy meetings, as it used to be<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Before November 2026 Google Calendar had one account-wide checkbox called Speedy meetings. Third-party write-ups reported that it ended 30-minute events 5 minutes early and longer ones 10 minutes early, so a half-hour became 25 minutes and an hour became 50. That is reported history from secondary sources, not something on the help pages read for this session, and it no longer describes the current menu. It matters for one reason: if a colleague swears their calendar "already does this", they may be remembering the old option.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Outlook: shorten duration for all events<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Microsoft's help page "End meetings early or start late" describes the Outlook version. In new Outlook, at the time of writing: <strong>Settings &gt; Calendar &gt; Events and invitations &gt; Shorten duration for all events</strong>, with the minutes chosen separately for events under one hour and events of one hour or longer. In classic Outlook the option is "Shorten appointments and meetings", and you pick End early or Start late. The help page does not list the values in the dropdown, so the honest description is: a number of minutes you choose. Open yours and read it.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>What a buffer cannot touch<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Both settings shape the meetings <strong>you</strong> create. When a client sends a 60-minute invitation from 10:00, it arrives as 10:00 to 11:00, whatever your own buffer says. For the ops lead that is the whole limit of the lever: of 37 requests in her constructed week, only the 13 she organises follow her default. A buffer on your calendar is a personal habit. A buffer on everyone's calendar is a team norm, which is why Part 3 ends with one.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A setting that arrives on a schedule.</strong> Google's announcement gives two start dates, 16 November 2026 for Rapid Release domains and 11 December 2026 for Scheduled Release, with up to 15 days for the feature to appear. If your organisation is on Scheduled Release, at the time of writing you may still see the old option or none at all. Check the date before you file a ticket.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-2">
+    <div class="section-kicker">
+      <span class="klabel">Part 2 · covers working hours and focus time</span>
+      <h2>The setting that warns, and the setting that says no</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">Working hours and focus time look alike on a calendar: both mark time as not for meetings. They behave very differently. Google's help pages draw the line in plain words: working hours let people know you are unavailable when they try to schedule; focus time can automatically decline. Only out of office and focus time decline on their own. On the ops lead's Thursday, that one difference is worth 85 minutes.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 386" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The constructed ops lead's Thursday, 09:00 to 17:30, in the calendar model, two lanes. Top lane, with shorter defaults and a 13:30 to 15:30 focus block that does not decline: Mirelle venue options 13:30 to 14:30 and interview prep 14:30 to 14:55 land on the block, and 85 focus minutes are lost that day. Bottom lane, the settings sheet with auto-decline on: interview prep moves to 09:30 to 09:55 and Mirelle to 11:55 to 12:55, leaving 12:55 to 16:00 free, 185 minutes, the longest gap of the week.">
+        <defs>
+          <filter id="s5bSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="57" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s5bHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#092D3E" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s5bAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F1F27" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5bH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .s5bL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .s5bS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .s5bB { font: 800 11px Inter, sans-serif; fill: #9C3A12; }
+          .s5bA { font: 700 11px Inter, sans-serif; fill: #092D3E; }
+          .s5bR { font: 800 11px Inter, sans-serif; fill: #991B1B; }
+          .s5bN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="s5bH" x="30" y="26">THURSDAY, BEFORE AND AFTER AUTO-DECLINE</text>
+        <text class="s5bS" x="360" y="26">calendar model, Constructed Corrie &amp; Vane example</text>
+
+        <g filter="url(#s5bSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- rail: x = 60 + (minutes after 09:00) * 1.5 -->
+          <rect x="465" y="92" width="180" height="50" rx="6" transform="rotate(-0.4 555 117)" fill="url(#s5bHc)"/>
+          <rect x="60" y="102" width="45" height="30" rx="4" fill="#1B5E78"/>
+          <rect x="150" y="102" width="90" height="30" rx="4" fill="#061F2B"/>
+          <rect x="285" y="102" width="37" height="30" rx="4" fill="#1B5E78"/>
+          <rect x="465" y="102" width="90" height="30" rx="4" fill="#FCA5A5" stroke="#991B1B"/>
+          <rect x="555" y="102" width="37" height="30" rx="4" fill="#FCA5A5" stroke="#991B1B"/>
+          <rect x="690" y="102" width="90" height="30" rx="4" fill="#061F2B"/>
+          <rect x="780" y="102" width="45" height="30" rx="4" fill="#061F2B"/>
+
+          <rect x="465" y="222" width="180" height="50" rx="6" transform="rotate(0.4 555 247)" fill="url(#s5bHc)"/>
+          <rect x="60" y="232" width="45" height="30" rx="4" fill="#1B5E78"/>
+          <rect x="105" y="232" width="37" height="30" rx="4" fill="#1B5E78"/>
+          <rect x="150" y="232" width="90" height="30" rx="4" fill="#061F2B"/>
+          <rect x="285" y="232" width="37" height="30" rx="4" fill="#1B5E78"/>
+          <rect x="322" y="232" width="90" height="30" rx="4" fill="#061F2B"/>
+          <rect x="690" y="232" width="90" height="30" rx="4" fill="#061F2B"/>
+          <rect x="780" y="232" width="45" height="30" rx="4" fill="#061F2B"/>
+          <rect x="412" y="282" width="278" height="28" rx="6" transform="rotate(-0.3 551 296)" fill="#F59E7A"/>
+        </g>
+
+        <text class="s5bA" x="60" y="58" text-anchor="middle">09:00</text>
+        <text class="s5bA" x="240" y="58" text-anchor="middle">11:00</text>
+        <text class="s5bA" x="420" y="58" text-anchor="middle">13:00</text>
+        <text class="s5bA" x="600" y="58" text-anchor="middle">15:00</text>
+        <text class="s5bA" x="780" y="58" text-anchor="middle">17:00</text>
+
+        <text class="s5bH" x="60" y="84">+ defaults, block not declining</text>
+        <text class="s5bA" x="465" y="84">focus 13:30 to 15:30</text>
+        <text class="s5bR" x="465" y="160">Mirelle and interview prep land on the block</text>
+        <text class="s5bB" x="465" y="176">85 focus minutes lost on Thursday</text>
+
+        <text class="s5bH" x="60" y="214">Settings sheet, auto-decline on</text>
+        <text class="s5bA" x="465" y="214">focus 13:30 to 15:30</text>
+        <text class="s5bL" x="551" y="301" text-anchor="middle">12:55 to 16:00 free: 185 min</text>
+        <text class="s5bS" x="60" y="332">Moved: interview prep to 09:30, Mirelle to 11:55. Nothing on Thursday was declined.</text>
+
+        <text class="s5bN" x="30" y="358">Dark = clients and venues. Mid = team and her own meetings. Red = a meeting on the focus block.</text>
+        <text class="s5bS" x="30" y="376">Movable requests rebook to the earliest free slot: a modelling assumption, not vendor behaviour.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - the same block, the same requests; the only change is the auto-decline switch, and the afternoon goes from interrupted to 185 free minutes</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Working hours: a signal, not a wall<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Google Calendar Help, "Set your working hours", at the time of writing: on a computer, <strong>Settings &gt; General &gt; Working hours</strong> (on some accounts "Working hours &amp; location"), then Enable working hours, pick the days and the hours, and use Add to split a day. It needs a work or school account, it is set on a computer only, and it repeats weekly. The page states its purpose: "To let people know you're unavailable when they try to schedule a meeting with you, turn on working hours."</p>
+        <p>That is the whole of it. Working hours warn the person scheduling. They do not decline. A colleague who ignores the warning books you at 18:00 and the meeting sits there. On the bench, working hours only steer where a <em>movable</em> request rebooks; they refuse nothing.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Focus time: the one that declines<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Google Calendar Help, "Use focus time": you create a focus time event in Day or Week view. It can mute Chat notifications and automatically decline meetings. At the time of writing the decline choice is "Only new meeting invitations" or "New and existing meetings", and the default is both. Focus time needs an eligible Workspace account: Business Standard and Plus, Enterprise Standard and Plus, Education, and Nonprofits. A personal Gmail account will not show the option.</p>
+        <p>The bench's auto-decline box is this setting, set to new invitations. Notice what it actually does in the model: it does not make meetings vanish. A movable request that hits the block is declined and rebooks somewhere else. That is why Thursday's two meetings reappear in the morning in the figure above, instead of disappearing.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Outlook: work hours and location<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Microsoft Support, "Set your work hours and location in Outlook": at the time of writing, <strong>Settings &gt; Calendar &gt; Work hours and location</strong>, with hours and a location per day. Colleagues see them in the Scheduling Assistant when they look for a slot. It needs a work or school account with a qualifying Microsoft 365 subscription. Like Google's working hours, its job is to inform the person scheduling.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Keeping the block is a different skill<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>This session owns the setting that defends a focus block. Why you need the block, what to put in it, and how to stop yourself from giving it away are taught in <a href="https://phoebefu6.github.io/learn-focus-with-phoebe/courses/06-a-focus-block-you-keep.html">Learn Focus, session 6: a focus block you keep</a>. A block that auto-declines but that you then spend on mail is still a lost block; that part is a habit, not a setting.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>Two options, one default.</strong> At the time of writing, Google's focus time can decline "Only new meeting invitations" or "New and existing meetings", and the help page says the default is both. Choosing "new and existing" the first time you set a block can decline meetings already on your calendar, including ones you agreed to last week. If you are setting it up mid-week, pick new invitations first and clear the existing clashes by hand.</p>
+    </div>
+  </section>
+
+  <section class="section" id="part-3">
+    <div class="section-kicker">
+      <span class="klabel">Part 3 · covers booking pages and team defaults</span>
+      <h2>A booking page is a filter you write once</h2>
+      <span class="tag concept">5 min live</span>
+    </div>
+    <p class="lede">The defaults so far shape meetings you create and meetings people send you. A booking page shapes a third kind: the meetings other people pick from a list you control. Every setting on it is a filter, applied before a slot is ever offered. Then there is the setting no single calendar has: the one a team agrees on together.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Booking requests from anyone with the link pass through four filters on a booking page before they reach the calendar. One, duration: the page only offers its own length. Two, buffer: time between appointments hides slots right next to another meeting. Three, daily limit: once the day's maximum is booked, the day is hidden. Four, lead time: by default slots sooner than 4 hours away are not offered. The calendar is checked for busy time first, and only what is left is booked.">
+        <defs>
+          <filter id="s5cSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="63" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s5cHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#092D3E" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s5cAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F1F27" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5cH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .s5cL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .s5cS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .s5cB { font: 800 11px Inter, sans-serif; fill: #9C3A12; }
+          .s5cA { font: 700 11px Inter, sans-serif; fill: #092D3E; }
+          .s5cN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="s5cH" x="30" y="26">WHAT A BOOKING PAGE CUTS BEFORE ANYTHING LANDS</text>
+        <text class="s5cS" x="420" y="26">Google appointment schedules, at the time of writing</text>
+
+        <g filter="url(#s5cSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="30" y="104" width="120" height="66" rx="10" transform="rotate(-0.8 90 137)" fill="url(#s5cHc)"/>
+          <rect x="170" y="70" width="560" height="120" rx="12" transform="rotate(0.3 450 130)" fill="#F59E7A"/>
+          <rect x="184" y="102" width="120" height="74" rx="8" fill="#FFFFFF"/>
+          <rect x="320" y="102" width="120" height="74" rx="8" fill="#FFFFFF"/>
+          <rect x="456" y="102" width="120" height="74" rx="8" fill="#FFFFFF"/>
+          <rect x="592" y="102" width="120" height="74" rx="8" fill="#FFFFFF"/>
+          <rect x="752" y="104" width="108" height="66" rx="10" transform="rotate(0.8 806 137)" fill="#EAF4F7"/>
+          <path d="M152 137 L166 137" marker-end="url(#s5cAr)"/>
+          <path d="M732 137 L746 137" marker-end="url(#s5cAr)"/>
+          <path d="M244 178 L244 206" marker-end="url(#s5cAr)"/>
+          <path d="M380 178 L380 206" marker-end="url(#s5cAr)"/>
+          <path d="M516 178 L516 206" marker-end="url(#s5cAr)"/>
+          <path d="M652 178 L652 206" marker-end="url(#s5cAr)"/>
+        </g>
+
+        <text class="s5cS" x="30" y="94">anyone with the link</text>
+        <rect x="42" y="125" width="96" height="24" rx="6" fill="#FFFFFF"/>
+        <text class="s5cL" x="52" y="141">requests</text>
+
+        <text class="s5cH" x="184" y="92">Your booking page</text>
+
+        <text class="s5cH" x="194" y="122">1 Duration</text>
+        <text class="s5cS" x="194" y="142">one fixed length</text>
+        <text class="s5cS" x="194" y="158">per page</text>
+
+        <text class="s5cH" x="330" y="122">2 Buffer</text>
+        <text class="s5cS" x="330" y="142">time between</text>
+        <text class="s5cS" x="330" y="158">appointments</text>
+
+        <text class="s5cH" x="466" y="122">3 Daily limit</text>
+        <text class="s5cS" x="466" y="142">a maximum</text>
+        <text class="s5cS" x="466" y="158">per day</text>
+
+        <text class="s5cH" x="602" y="122">4 Lead time</text>
+        <text class="s5cS" x="602" y="142">default 4-hour</text>
+        <text class="s5cS" x="602" y="158">minimum notice</text>
+
+        <text class="s5cH" x="764" y="128">Calendar</text>
+        <text class="s5cS" x="764" y="146">checks busy</text>
+        <text class="s5cS" x="764" y="160">time first</text>
+
+        <text class="s5cB" x="30" y="226">not offered:</text>
+        <text class="s5cS" x="184" y="226">any other length</text>
+        <text class="s5cS" x="320" y="226">slots next to</text>
+        <text class="s5cS" x="320" y="241">a meeting</text>
+        <text class="s5cS" x="456" y="226">the rest of a</text>
+        <text class="s5cS" x="456" y="241">full day</text>
+        <text class="s5cS" x="592" y="226">slots sooner</text>
+        <text class="s5cS" x="592" y="241">than 4 hours</text>
+
+        <text class="s5cN" x="30" y="276">Outlook's Bookings with me does the same job: 15 and 30 minute types published for you, 1:1 meetings only.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - every setting on the page removes slots before a booker sees them; what reaches your calendar has already been through four filters</figcaption>
+    </figure>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Google appointment schedules<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Google Calendar Help, "Create an appointment schedule", at the time of writing: you create a booking page with a duration (30 minutes in the example, or Custom), then the settings that matter most here. <strong>"Add time between appointments"</strong> is the booking-page buffer. <strong>"Limit the number of appointments you accept in a single day"</strong> caps how much of a day strangers can take. The booking window sets how far ahead people can book, with a default of a <strong>"4-hour minimum lead time"</strong>, so nobody books you for twenty minutes from now. <strong>"Check calendars for availability"</strong> keeps the page from offering a slot you are already busy in.</p>
+        <p>It works on a personal Google Account or Workspace, it cannot be created in the mobile apps, and some features need a Workspace or Google One subscription. Which ones depends on your plan, so check the page against your own account.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode self">Self-study</span>Outlook: Bookings with me<span class="mini">1 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Microsoft Learn's "Personal Bookings Frequently Asked Questions" (2024-07-30) describes Bookings with me: it is published for you with two meeting types, "15 mins meeting" and "30 mins meeting"; it is for 1:1 meetings only; meeting types can be public or private, and a private one can be a single-use link. The organiser needs a Bookings licence; the person booking needs no account. Bookings go straight onto your Outlook calendar. When and how to offer such a link without it feeling like a brush-off is session 6.</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary><span class="mode live">Live</span>Team defaults: two agreements beat ten settings<span class="mini">2 min</span><span class="caret">▶</span></summary>
+      <div class="body">
+        <p>Part 1 ended on a limit: your buffer only shortens meetings you create. The fix is not a better setting; it is an agreement. A team that agrees <strong>one shared default length</strong> (say 30 minutes, ending 5 minutes early with Google's End 5 minutes earlier or Outlook's shorten option) gets gaps in every meeting anyone on the team sends. A team that agrees <strong>one shared no-meeting block</strong> stops booking each other into it, so each person's focus time declines far less, and declines feel less personal.</p>
+        <p>Deciding what deserves the time you free up, how to estimate it, and why some of it should stay empty on purpose is not a settings question. It is taught in <a href="https://phoebefu6.github.io/learn-time-management-with-phoebe/courses/03-slack-is-not-waste.html">Learn Time Management, session 3</a> and tested on a calendar in <a href="https://phoebefu6.github.io/learn-time-management-with-phoebe/courses/04-the-calendar-bench.html">session 4 there</a>. Here we stop at the switch.</p>
+      </div>
+    </details>
+
+    <div class="callout example">
+      <span class="ex-pill">Real world</span>
+      <p><strong>A link the booker does not need an account for.</strong> Microsoft's FAQ says people booking through Bookings with me need no Microsoft account, while the organiser needs a Bookings licence. Google's appointment schedule, at the time of writing, defaults to a 4-hour minimum lead time. Both vendors build the same protection in: the person booking can only take what your settings already let through.</p>
+    </div>
+  </section>
+
+  <section class="section" id="demo-1">
+    <div class="section-kicker">
+      <span class="klabel">Build-along</span>
+      <h2>Defaults that free a 2-hour block every day</h2>
+      <span class="tag demo">★ 22 min · everyone builds</span>
+    </div>
+    <p class="lede">Open <a href="04-the-rule-tester.html">the rule tester from session 4</a> in a second tab and switch to its calendar tab. You will change one setting at a time and read the headline after each: days with a free block of two hours, out of five. The calendar tab is a model of a constructed week, the Constructed Corrie &amp; Vane example, so every number below is what the model prints for that week. Your numbers will differ on your own calendar; the direction is what carries over.</p>
+
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight calendar variants in the model, each with days with a 2-hour block out of 5, minutes of meetings after 17:30, and meetings declined with client meetings in brackets. Settings sheet as is: 5 days, 0 minutes, 0 declined. Default 60 no buffer: 5, 300 minutes, 0. Default 30 no buffer: 5, 0, 0. Default 45 end 5 earlier: 5, 80, 0. Focus 09:00 to 11:00: 5, 0, 7 declined including 2 clients. Working hours 08:00 to 19:00: 5, 60, 0. Old baseline plus a declining focus block: 5, 60, 0. Old baseline plus 30-minute default ending 5 earlier, no focus: 0 days, 60 minutes, 0. The 60-minute default and the 09:00 block are the costly variants.">
+        <defs>
+          <filter id="s5dSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="71" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <pattern id="s5dHc" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(-38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#092D3E" stroke-width="1" opacity=".5"/></pattern>
+          <marker id="s5dAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#0F1F27" stroke-width="1.6" stroke-linecap="round"/></marker>
+        </defs>
+        <style>
+          .s5dH { font: 800 12px Inter, sans-serif; fill: #0F1F27; }
+          .s5dL { font: 600 12px Inter, sans-serif; fill: #0F1F27; }
+          .s5dS { font: 400 11px Inter, sans-serif; fill: #475B65; }
+          .s5dB { font: 800 11px Inter, sans-serif; fill: #9C3A12; }
+          .s5dA { font: 700 11px Inter, sans-serif; fill: #092D3E; }
+          .s5dV { font: 800 13px Inter, sans-serif; fill: #061F2B; }
+          .s5dN { font: 400 12px Inter, sans-serif; fill: #475B65; }
+        </style>
+
+        <text class="s5dH" x="30" y="26">ONE SETTING CHANGED AT A TIME</text>
+        <text class="s5dS" x="280" y="26">calendar model, Constructed Corrie &amp; Vane example</text>
+
+        <text class="s5dA" x="260" y="58">DAYS WITH 2H (OF 5)</text>
+        <text class="s5dA" x="420" y="58">MIN AFTER 17:30</text>
+        <text class="s5dA" x="690" y="58">DECLINED (CLIENT)</text>
+
+        <g filter="url(#s5dSk)" fill="none" stroke="#0F1F27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="24" y="100" width="832" height="30" rx="6" fill="#FDEEE6" stroke="none"/>
+          <rect x="24" y="196" width="832" height="30" rx="6" fill="#FDEEE6" stroke="none"/>
+          <!-- days bars: width = days * 20 ; after-17:30 bars: width = minutes * 0.667 -->
+          <rect x="260" y="76" width="100" height="16" rx="3" fill="#1B5E78"/>
+          <rect x="260" y="108" width="100" height="16" rx="3" fill="#1B5E78"/>
+          <rect x="420" y="108" width="200" height="16" rx="3" fill="#F59E7A"/>
+          <rect x="260" y="140" width="100" height="16" rx="3" fill="#1B5E78"/>
+          <rect x="260" y="172" width="100" height="16" rx="3" fill="#1B5E78"/>
+          <rect x="420" y="172" width="53" height="16" rx="3" fill="url(#s5dHc)"/>
+          <rect x="260" y="204" width="100" height="16" rx="3" fill="#1B5E78"/>
+          <rect x="260" y="236" width="100" height="16" rx="3" fill="#1B5E78"/>
+          <rect x="420" y="236" width="40" height="16" rx="3" fill="url(#s5dHc)"/>
+          <rect x="260" y="268" width="100" height="16" rx="3" fill="#1B5E78"/>
+          <rect x="420" y="268" width="40" height="16" rx="3" fill="url(#s5dHc)"/>
+          <rect x="420" y="300" width="40" height="16" rx="3" fill="url(#s5dHc)"/>
+        </g>
+
+        <text class="s5dL" x="36" y="89">Settings sheet as is</text>
+        <text class="s5dV" x="368" y="89">5</text>
+        <text class="s5dV" x="428" y="89">0</text>
+        <text class="s5dS" x="690" y="89">0 (0)</text>
+
+        <text class="s5dL" x="36" y="121">Default 60, no buffer</text>
+        <text class="s5dV" x="368" y="121">5</text>
+        <text class="s5dV" x="628" y="121">300</text>
+        <text class="s5dS" x="690" y="121">0 (0)</text>
+
+        <text class="s5dL" x="36" y="153">Default 30, no buffer</text>
+        <text class="s5dV" x="368" y="153">5</text>
+        <text class="s5dV" x="428" y="153">0</text>
+        <text class="s5dS" x="690" y="153">0 (0)</text>
+
+        <text class="s5dL" x="36" y="185">Default 45, end 5 earlier</text>
+        <text class="s5dV" x="368" y="185">5</text>
+        <text class="s5dV" x="481" y="185">80</text>
+        <text class="s5dS" x="690" y="185">0 (0)</text>
+
+        <text class="s5dL" x="36" y="217">Focus 09:00 to 11:00</text>
+        <text class="s5dV" x="368" y="217">5</text>
+        <text class="s5dV" x="428" y="217">0</text>
+        <text class="s5dB" x="690" y="217">7 (2 clients)</text>
+
+        <text class="s5dL" x="36" y="249">Working hours 08:00 to 19:00</text>
+        <text class="s5dV" x="368" y="249">5</text>
+        <text class="s5dV" x="468" y="249">60</text>
+        <text class="s5dS" x="690" y="249">0 (0)</text>
+
+        <text class="s5dL" x="36" y="281">Old baseline + declining focus</text>
+        <text class="s5dV" x="368" y="281">5</text>
+        <text class="s5dV" x="468" y="281">60</text>
+        <text class="s5dS" x="690" y="281">0 (0)</text>
+
+        <text class="s5dL" x="36" y="313">Old baseline + 30, end 5 only</text>
+        <text class="s5dV" x="268" y="313">0</text>
+        <text class="s5dV" x="468" y="313">60</text>
+        <text class="s5dS" x="690" y="313">0 (0)</text>
+
+        <text class="s5dN" x="30" y="346">The settings sheet with one setting changed; the last two rows start from the old baseline instead.</text>
+        <text class="s5dS" x="30" y="366">Shaded rows are the costly variants. A model of a constructed week: your numbers will differ.</text>
+      </svg>
+      <figcaption>🔍 Click to zoom - almost every variant keeps 5 of 5 days; the differences are in who pays: 300 minutes after 17:30, or seven declined meetings</figcaption>
+    </figure>
+
+    <div class="steps">
+      <div class="step">
+        <p><strong>Read the baseline.</strong> On the calendar tab, select the "Conflicts fixed" rung, which still carries the starting calendar: a 60-minute default, no buffer, working hours 08:00 to 19:00, no focus block. The model prints 0 of 5 days with a two-hour block, longest gaps of 30, 60, 60, 60 and 60 minutes, and 60 minutes of meetings after 17:30.</p>
+        <div class="prompt-box good"><span class="label">★ Step 1 · baseline (calendar model)</span>Days with a 2-hour block   0 of 5
+Longest gap per day        30, 60, 60, 60, 60 min
+Meetings after 17:30       60 min</div>
+      </div>
+      <div class="step">
+        <p><strong>Try a shorter default on its own.</strong> Keep everything else, and set Default length to 30 min and Buffer to "Google: end 5 min earlier". No focus block yet. Still 0 of 5 days. The week gains 2 blocks of 90 minutes or more, and the longest gaps become 65, 65, 95, 95 and 60. Shorter meetings loosen the week; on their own they do not open two hours anywhere.</p>
+        <div class="prompt-box good"><span class="label">★ Step 2 · 30 min, end 5 earlier, no focus</span>Days with a 2-hour block   0 of 5
+Blocks of 90+ min          2
+Longest gap per day        65, 65, 95, 95, 60 min</div>
+      </div>
+      <div class="step">
+        <p><strong>Add working hours and a focus block, without auto-decline.</strong> Click the "+ calendar defaults" rung: 30-minute default, end 5 minutes earlier, working hours 09:00 to 17:30, and a 13:30 to 15:30 focus block with the auto-decline box unticked. Still 0 of 5 days, and 340 focus minutes are lost over the week to meetings that landed on the block. A block that does not decline is a polite suggestion.</p>
+        <div class="prompt-box good"><span class="label">★ Step 3 · + calendar defaults</span>Days with a 2-hour block   0 of 5
+Focus minutes lost         340</div>
+      </div>
+      <div class="step">
+        <p><strong>Turn auto-decline on.</strong> Click "The settings sheet" rung: the same settings, plus "Focus block auto-declines new invitations". Now 5 of 5 days have a two-hour block. 12 movable requests moved, 0 were declined, and 0 minutes run past 17:30. Nothing else changed: the switch from Part 2 did all of it.</p>
+        <div class="prompt-box good"><span class="label">★ Step 4 · the settings sheet</span>Days with a 2-hour block   5 of 5
+Moved                      12
+Declined                   0
+Meetings after 17:30       0 min</div>
+      </div>
+      <div class="step">
+        <p><strong>Try the variants and read the trade.</strong> From the settings sheet, change one setting at a time, as in the figure above. Set Default length back to 60 min and Buffer to None: still 5 of 5 days, but 300 minutes of meetings now run past 17:30, because her longer meetings no longer fit around the protected block. Put the default back, then move the focus block to 09:00 to 11:00: still 5 of 5, but 7 meetings are declined, 2 of them client meetings. The block is defended either way. The default length and the block's position decide who pays for it.</p>
+        <div class="prompt-box good"><span class="label">★ Step 5 · two costly variants</span>Default 60, no buffer      5 of 5 days   300 min after 17:30
+Focus 09:00 to 11:00       5 of 5 days   7 declined (2 clients)</div>
+      </div>
+      <div class="step">
+        <p><strong>Write the defaults rows of the settings sheet.</strong> Add them under the mail rows from sessions 2 to 4, each with its reason, so a colleague (or you in six months) can see why it is set that way.</p>
+        <div class="prompt-box good"><span class="label">★ Step 6 · the defaults rows (Constructed Corrie &amp; Vane example)</span>Settings sheet, ops lead, Corrie &amp; Vane   (defaults: session 5)
+
+Default length    30 min for meetings I create
+                  reason: with a 60-min default, 300 min ran past 17:30
+Buffer            End 5 minutes earlier
+                  reason: a gap between back-to-back meetings I organise
+Working hours     09:00 to 17:30, Mon to Fri
+                  reason: tells people when to book; declines nothing
+Focus block       13:30 to 15:30 daily, auto-decline new invitations
+                  reason: the only setting that freed 2 hours (5 of 5 days)
+                  not 09:00: that slot declined 2 client meetings
+Check             model says 5 of 5 days, 12 moved, 0 declined
+                  real week will differ: re-check on Friday (session 6)</div>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <p><strong>Place the block where your clients rarely book.</strong> The 09:00 variant protects the same two hours as the 13:30 one, and declines two client meetings to do it. Before you set your own block, look at four weeks of your calendar and find the two hours that anchored meetings (clients, the stand-up, the all-hands) almost never touch. That is where auto-decline costs least.</p>
+    </div>
+  </section>
+
+  <section class="section" id="exercise">
+    <div class="section-kicker">
+      <span class="klabel">Homework</span>
+      <h2>Before session 6</h2>
+      <span class="tag exercise">30 min</span>
+    </div>
+    <ol>
+      <li><strong>Check whether Event duration &amp; buffer has reached your calendar.</strong> Look under Settings for my calendars. If it is not there, note whether your domain is on Rapid Release (from 16 November 2026) or Scheduled Release (from 11 December 2026), and allow up to 15 days. On Outlook, find Shorten duration for all events instead.</li>
+      <li><strong>Set working hours to your real day.</strong> Not the day that covers your earliest exception. Remember they warn people; they decline nothing.</li>
+      <li><strong>Place one focus block where your clients rarely book, and choose its decline option.</strong> Pick "Only new meeting invitations" or "New and existing meetings" on purpose, and write down which and why.</li>
+      <li><strong>Agree one default length with your team.</strong> One number, and the buffer option each person will use to reach it. Write it on your settings sheet with the date it was agreed.</li>
+    </ol>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-kicker">
+      <span class="klabel">Check yourself</span>
+      <h2>Three questions</h2>
+    </div>
+    <p>Clear all three and session 5 gets stamped in your passport.</p>
+
+    <div class="quiz-q" data-answer="1">
+      <p class="qtext">1 · Which Google Calendar setting can actually decline a meeting invitation on its own?</p>
+      <button class="qopt" type="button">A · Working hours</button>
+      <button class="qopt" type="button">B · Focus time, set to auto-decline</button>
+      <button class="qopt" type="button">C · Event duration &amp; buffer</button>
+      <button class="qopt" type="button">D · An appointment schedule's daily limit</button>
+      <p class="qwhy">Google's help pages say working hours let people know you are unavailable; only out of office and focus time decline automatically. A buffer shortens your own events, and a booking page's limit hides slots on that page without touching invitations.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="3">
+      <p class="qtext">2 · In the calendar model, the settings sheet with a 60-minute default and no buffer still gives 5 of 5 days with a two-hour block, but pushes 300 minutes of meetings past 17:30. Why?</p>
+      <button class="qopt" type="button">A · Working hours stop protecting the afternoon when the default changes</button>
+      <button class="qopt" type="button">B · Clients send longer invitations when your default is 60 minutes</button>
+      <button class="qopt" type="button">C · The focus block switches off auto-decline for long meetings</button>
+      <button class="qopt" type="button">D · Her own meetings get longer while the block stays protected, so movable requests run out of room inside the day and the model runs them past its end</button>
+      <p class="qwhy">The block is defended either way; the default decides what it costs. Longer meetings she organises take more of the core day, the focus block refuses them, and in the model a request with no slot left runs past the end of the working day.</p>
+    </div>
+
+    <div class="quiz-q" data-answer="2">
+      <p class="qtext">3 · With Google's "End 5 minutes earlier" buffer, what happens to a 30-minute event you create at 9:00?</p>
+      <button class="qopt" type="button">A · It runs 9:05 to 9:30</button>
+      <button class="qopt" type="button">B · It runs 9:00 to 9:35</button>
+      <button class="qopt" type="button">C · It runs 9:00 to 9:25</button>
+      <button class="qopt" type="button">D · Nothing; the buffer only applies to invitations you receive</button>
+      <p class="qwhy">End 5 minutes earlier keeps the start and moves the end, so the gap falls after the meeting. Start 5 minutes later gives 9:05 to 9:30. Either way it changes events you create, not invitations from others.</p>
+    </div>
+
+    <p class="quiz-score"></p>
+  </section>
+
+  <section class="section" id="official">
+    <div class="section-kicker">
+      <span class="klabel">Sources covered</span>
+      <h2>What this session teaches, and where it came from</h2>
+    </div>
+    <div class="covered">
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Event duration &amp; buffer: options, migration, rollout</span><span class="note">Google Workspace Updates, "Schedule meetings with a default 5-minute buffer in Google Calendar", 2026-11-16, read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">Speedy meetings history (25 and 50 minutes)</span><span class="note">Reported by older third-party sources; not on the help pages read</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Outlook: shorten duration for all events</span><span class="note">Microsoft Support, "End meetings early or start late", read 2026-12-02; dropdown values not listed there</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Google working hours warn, they do not decline</span><span class="note">Google Calendar Help, "Set your working hours", support.google.com/calendar/answer/7638168, read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Focus time auto-decline and its two options</span><span class="note">Google Calendar Help, "Use focus time in Google Calendar", support.google.com/calendar/answer/11190973, read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Outlook work hours and location</span><span class="note">Microsoft Support, "Set your work hours and location in Outlook", read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Appointment schedules: buffer, daily limit, lead time</span><span class="note">Google Calendar Help, "Create an appointment schedule", support.google.com/calendar/answer/10729749, read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill solid">✓</span><span class="name">Bookings with me</span><span class="note">Microsoft Learn, "Personal Bookings Frequently Asked Questions", 2024-07-30, read 2026-12-02</span></div>
+      <div class="covered-row"><span class="status pill light">◐</span><span class="name">The calendar model and its variants</span><span class="note">Constructed Corrie &amp; Vane example; numbers computed by the session 4 rule tester's calendar tab, a model, not vendor behaviour</span></div>
+    </div>
+    <p class="mono" style="margin-top:14px">Every fact on this page, and its verification tier, is recorded in the course's source map.</p>
+  </section>
+
+  <section class="cheat" id="cheatsheet">
+    <h3>Session 5 cheat sheet <span>· pin this</span></h3>
+    <div class="grid-2">
+      <div class="cheat-item"><b>Event duration &amp; buffer</b><span>Per calendar: None, Start 5 minutes later, End 5 minutes earlier. Rolling out from 16 Nov and 11 Dec 2026.</span></div>
+      <div class="cheat-item"><b>Buffers shape your own meetings</b><span>Invitations from others keep their organiser's length. A team default reaches further than a personal one.</span></div>
+      <div class="cheat-item"><b>Working hours warn</b><span>They tell people when you are available. They decline nothing.</span></div>
+      <div class="cheat-item"><b>Focus time declines</b><span>Only new invitations, or new and existing (the default is both). Needs an eligible Workspace edition.</span></div>
+      <div class="cheat-item"><b>The block makes the time, the default sets the price</b><span>In the model: auto-decline gives 5 of 5 days; a 60-minute default then costs 300 minutes after 17:30.</span></div>
+      <div class="cheat-item"><b>Put the block where clients rarely book</b><span>At 09:00 the same block declined 7 meetings, 2 of them clients. A booking page adds buffer, daily limit and lead time.</span></div>
+    </div>
+  </section>
+
+  <div class="callout next">
+    <span class="nx-pill">Next session</span>
+    <p>The settings sheet is nearly full. Session 6 adds the habits that keep it working: the keyboard shortcuts worth turning on, a scheduling link offered rather than imposed, and a 10-minute Friday reset. Then the whole sheet, mail and calendar, is scored on the rule tester in one go.</p>
+  </div>
+
+  <footer class="pagefoot">
+    <span>Session 5 of 6 · learn-inbox-calendar-systems-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span>
+    <span><a href="04-the-rule-tester.html">← Prev: The rule tester</a> &nbsp;·&nbsp; <a href="06-shortcuts-links-and-a-weekly-reset.html">Next: Shortcuts, scheduling links and a weekly reset →</a></span>
+  </footer>
+
+</main>
+
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
